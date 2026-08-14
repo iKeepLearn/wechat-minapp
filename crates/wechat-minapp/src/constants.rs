@@ -85,6 +85,16 @@ pub const QR_CODE_ENDPOINT: &str = "https://api.weixin.qq.com/wxa/getwxacode";
 /// [文本安全检测](https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/sec-center/sec-check/msgSecCheck.html)
 pub const MSG_SEC_CHECK_END_POINT: &str = "https://api.weixin.qq.com/wxa/msg_sec_check";
 
+/// 多媒体内容安全识别 API 端点
+///
+/// 异步校验图片/音频是否含有违法违规内容（2.0 版本）
+///
+/// # 官方文档
+///
+/// [多媒体内容安全识别](https://developers.weixin.qq.com/miniprogram/dev/server/API/sec-center/sec-check/api_mediacheckasync.html)
+pub const MEDIA_CHECK_ASYNC_END_POINT: &str =
+    "https://api.weixin.qq.com/wxa/media_check_async";
+
 /// HTTP 客户端的 User-Agent 字符串
 pub const HTTP_CLIENT_USER_AGENT: &str =
     "wechat-minapp/3.4.1 (A rust sdk for wechat miniprogram server api)";

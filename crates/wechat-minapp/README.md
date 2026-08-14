@@ -11,7 +11,7 @@
 - 解析用户信息
 - 获取用户手机号
 - 生成小程序码
-- 内容安全检测
+- 内容安全检测（文本 + 多媒体图片/音频）
 - 生成小程序链接
 - 发送小程序模板消息
 
@@ -233,10 +233,10 @@ pub struct ContentCheck {
    pub scene: Scene,
 }
 
-pub async fn get_user_qr(
+pub async fn check_content(
     user: AuthenticatedUser,
     state: web::Data<AppState>,
-    date:web::Json<ContentCheck>
+    data: web::Json<ContentCheck>
 ) -> Result<impl Responder, Error> {
 
 let args = Args::builder()
@@ -245,7 +245,7 @@ let args = Args::builder()
         .openid(user.openid)
         .build()?;
     let security = MinappSecurity::new(state.client);
-    let result = security.msg_sec_check(args).await?;
+    let result = security.msg_sec_check(&args).await?;
     
     if result.is_pass() {
         println!("内容安全，可以发布");
@@ -256,6 +256,45 @@ let args = Args::builder()
     }
     
     Ok(web::Json(result))
+}
+
+```
+
+### 检查多媒体内容安全（图片/音频异步检测）
+
+```rust
+use wechat_minapp::minapp_security::{MediaSecCheckArgs, MediaCheckType, Scene, MinappSecurity};
+use wechat_minapp::WechatMinapp;
+use crate::{Error, state::AppState};
+use actix_web::{Responder, web};
+use serde::{Deserialize, Serialize};
+
+#[derive(Deserialize, Serialize)]
+pub struct MediaCheckReq {
+    pub media_url: String,
+    pub media_type: MediaCheckType,
+    pub scene: Scene,
+}
+
+pub async fn check_media(
+    user: AuthenticatedUser,
+    state: web::Data<AppState>,
+    data: web::Json<MediaCheckReq>
+) -> Result<impl Responder, Error> {
+    let args = MediaSecCheckArgs::builder()
+        .media_url(&data.media_url)
+        .media_type(data.media_type)
+        .scene(data.scene)
+        .openid(&user.openid)
+        .build()?;
+
+    let security = MinappSecurity::new(state.client);
+    let result = security.media_check_async(&args).await?;
+
+    // 异步检测，保存 trace_id 用于匹配后续推送结果
+    Ok(web::Json(serde_json::json!({
+        "trace_id": result.trace_id
+    })))
 }
 
 ```

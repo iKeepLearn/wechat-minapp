@@ -1,14 +1,20 @@
 //! 微信小程序内容安全检测模块
 //!
 //! - [`msg_sec_check`][]: 文本内容安全检测。
+//! - [`media_check_async`][]: 多媒体内容安全识别（图片/音频异步检测）。
 //!
 
+pub mod media_sec_check;
 pub mod msg_sec_check;
 
 use serde::{Deserialize, Serialize};
 use serde_repr::Deserialize_repr;
 use strum::Display;
 
+pub use media_sec_check::{
+    MediaCheckType, MediaDetailResult, MediaResult, MediaSecCheckArgs, MediaSecCheckAsyncResult,
+    MediaSecCheckResult,
+};
 pub use msg_sec_check::{Args, MsgSecCheckResult, Scene};
 
 use crate::WechatMinapp;
