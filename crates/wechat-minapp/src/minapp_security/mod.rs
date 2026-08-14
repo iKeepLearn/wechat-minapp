@@ -1,11 +1,13 @@
 //! 微信小程序内容安全检测模块
 //!
 //! - [`msg_sec_check`][]: 文本内容安全检测。
-//! - [`media_check_async`][]: 多媒体内容安全识别（图片/音频异步检测）。
+//! - [`media_sec_check`][]: 多媒体内容安全识别（图片/音频异步检测）。
+//! - [`user_risk_rank`][]: 获取用户安全等级。
 //!
 
 pub mod media_sec_check;
 pub mod msg_sec_check;
+pub mod user_risk_rank;
 
 use serde::{Deserialize, Serialize};
 use serde_repr::Deserialize_repr;
@@ -16,6 +18,7 @@ pub use media_sec_check::{
     MediaSecCheckResult,
 };
 pub use msg_sec_check::{Args, MsgSecCheckResult, Scene};
+pub use user_risk_rank::{RiskRank, RiskScene, UserRiskRankArgs, UserRiskRankResult};
 
 use crate::WechatMinapp;
 

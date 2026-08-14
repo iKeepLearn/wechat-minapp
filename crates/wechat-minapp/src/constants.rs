@@ -95,6 +95,16 @@ pub const MSG_SEC_CHECK_END_POINT: &str = "https://api.weixin.qq.com/wxa/msg_sec
 pub const MEDIA_CHECK_ASYNC_END_POINT: &str =
     "https://api.weixin.qq.com/wxa/media_check_async";
 
+/// 获取用户安全等级 API 端点
+///
+/// 根据提交的用户信息数据获取用户的安全等级
+///
+/// # 官方文档
+///
+/// [获取用户安全等级](https://developers.weixin.qq.com/miniprogram/dev/server/API/sec-center/safety-control-capability/api_getuserriskrank.html)
+pub const GET_USER_RISK_RANK_END_POINT: &str =
+    "https://api.weixin.qq.com/wxa/getuserriskrank";
+
 /// HTTP 客户端的 User-Agent 字符串
 pub const HTTP_CLIENT_USER_AGENT: &str =
     "wechat-minapp/3.4.1 (A rust sdk for wechat miniprogram server api)";

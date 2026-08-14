@@ -12,6 +12,7 @@
 - 获取用户手机号
 - 生成小程序码
 - 内容安全检测（文本 + 多媒体图片/音频）
+- 用户安全等级评估
 - 生成小程序链接
 - 发送小程序模板消息
 
@@ -295,6 +296,44 @@ pub async fn check_media(
     Ok(web::Json(serde_json::json!({
         "trace_id": result.trace_id
     })))
+}
+
+```
+
+### 获取用户安全等级
+
+```rust
+use wechat_minapp::minapp_security::{UserRiskRankArgs, RiskScene, MinappSecurity};
+use wechat_minapp::WechatMinapp;
+use crate::{Error, state::AppState};
+use actix_web::{Responder, web};
+use serde::{Deserialize, Serialize};
+
+#[derive(Deserialize, Serialize)]
+pub struct RiskRankReq {
+    pub openid: String,
+    pub scene: RiskScene,
+}
+
+pub async fn get_risk_rank(
+    state: web::Data<AppState>,
+    data: web::Json<RiskRankReq>,
+    client_ip: String,
+) -> Result<impl Responder, Error> {
+    let args = UserRiskRankArgs::builder()
+        .openid(&data.openid)
+        .scene(data.scene)
+        .client_ip(&client_ip)
+        .build()?;
+
+    let security = MinappSecurity::new(state.client);
+    let result = security.get_user_risk_rank(&args).await?;
+
+    if result.is_high_risk() {
+        println!("高风险用户，需加强验证");
+    }
+
+    Ok(web::Json(result))
 }
 
 ```
