@@ -1,4 +1,4 @@
-use dotenv::dotenv;
+use dotenvy::dotenv;
 use std::env;
 use wechat_minapp::minapp_security::{Args, MinappSecurity, Scene};
 use wechat_minapp::WechatMinappSDK;

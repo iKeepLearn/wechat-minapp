@@ -13,6 +13,7 @@
 - **自动回复** - 获取自动回复规则
 - **用户管理** - 标签管理、用户信息、关注列表、黑名单、openid 转换
 - **二维码与短链** - 生成二维码、二维码跳转规则管理、长链短链互转
+- **自定义菜单** - 默认菜单创建/删除/查询、个性化菜单管理
 
 ## 快速开始
 
@@ -286,6 +287,48 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+### 自定义菜单
+
+```rust
+use wechat_mp::WechatMp;
+use wechat_mp::custom_menu::{CustomMenu, MenuButton, MatchRule};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMp::new("your_app_id", "your_app_secret");
+    let menu = CustomMenu::new(client);
+
+    // 创建自定义菜单
+    let buttons = vec![
+        MenuButton::click("今日歌曲", "V1001_TODAY_MUSIC"),
+        MenuButton::sub_menu("菜单", vec![
+            MenuButton::view("搜索", "https://www.soso.com/"),
+            MenuButton::click("赞一下", "V1001_GOOD"),
+        ]),
+    ];
+    menu.create(buttons).await?;
+
+    // 获取自定义菜单配置
+    let cfg = menu.get().await?;
+    println!("菜单按钮数: {}", cfg.menu.button.len());
+
+    // 创建个性化菜单
+    let rule = MatchRule::new().with_tag_id("100");
+    let cond_buttons = vec![MenuButton::click("个性化菜单", "V_PERSONAL")];
+    let result = menu.add_conditional(cond_buttons, rule).await?;
+    println!("个性化菜单ID: {:?}", result.menuid);
+
+    // 测试个性化菜单匹配结果
+    let matched = menu.try_match("openid").await?;
+    println!("匹配的菜单数: {}", matched.button.len());
+
+    // 删除自定义菜单（含所有个性化菜单）
+    menu.delete().await?;
+
+    Ok(())
+}
+```
+
 ## API 列表
 
 | 分类 | 方法 | 说明 |
@@ -329,6 +372,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | | `publish_jump_rule()` | 发布二维码跳转规则 |
 | | `gen_short_key()` | 长信息转短链 |
 | | `fetch_short_key()` | 短链转长信息 |
+| **自定义菜单** | `create()` | 创建自定义菜单 |
+| | `delete()` | 删除自定义菜单 |
+| | `get()` | 获取自定义菜单配置 |
+| | `get_current_selfmenu_info()` | 查询自定义菜单信息 |
+| | `add_conditional()` | 创建个性化菜单 |
+| | `del_conditional()` | 删除个性化菜单 |
+| | `try_match()` | 测试个性化菜单匹配结果 |
 
 ## 相关 Crates
 

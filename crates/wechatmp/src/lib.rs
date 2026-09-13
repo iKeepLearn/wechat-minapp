@@ -9,6 +9,7 @@
 //! - 自动回复规则
 //! - 用户管理（标签、信息、黑名单）
 //! - 二维码与短链
+//! - 自定义菜单
 //!
 //! # 特性
 //! - 异步支持
@@ -30,6 +31,7 @@ pub mod constants;
 pub mod mp_message;
 pub mod user;
 pub mod qrcode;
+pub mod custom_menu;
 
 use std::sync::Arc;
 

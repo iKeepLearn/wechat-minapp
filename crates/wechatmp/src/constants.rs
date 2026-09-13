@@ -210,3 +210,35 @@ pub const MP_SHORTEN_GEN_END_POINT: &str =
 /// 短链转长信息
 pub const MP_SHORTEN_FETCH_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/shorten/fetch";
+
+// ========================================
+// 自定义菜单 (Custom Menu)
+// ========================================
+
+/// 创建自定义菜单
+pub const MP_MENU_CREATE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/create";
+
+/// 删除自定义菜单
+pub const MP_MENU_DELETE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/delete";
+
+/// 查询自定义菜单信息（含官网设置）
+pub const MP_MENU_GET_CURRENT_SELFMENU_INFO_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/get_current_selfmenu_info";
+
+/// 获取自定义菜单配置（API 设置的菜单）
+pub const MP_MENU_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/get";
+
+/// 创建个性化菜单
+pub const MP_MENU_ADD_CONDITIONAL_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/addconditional";
+
+/// 删除个性化菜单
+pub const MP_MENU_DEL_CONDITIONAL_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/delconditional";
+
+/// 测试个性化菜单匹配结果
+pub const MP_MENU_TRY_MATCH_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/menu/trymatch";
