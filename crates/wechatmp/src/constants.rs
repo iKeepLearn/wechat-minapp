@@ -178,3 +178,35 @@ pub const MP_USER_BLACKLIST_GET_END_POINT: &str =
 /// 转换 openid
 pub const MP_USER_CHANGE_OPENID_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/changeopenid";
+
+// ========================================
+// 二维码与短链 (QR Code & Short Link)
+// ========================================
+
+/// 生成带参数的二维码
+pub const MP_QRCODE_CREATE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/qrcode/create";
+
+/// 获取已设置的二维码规则
+pub const MP_QRCODE_JUMP_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/qrcodejump/get";
+
+/// 增加或修改二维码规则
+pub const MP_QRCODE_JUMP_ADD_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/qrcodejump/add";
+
+/// 删除已设置的二维码规则
+pub const MP_QRCODE_JUMP_DELETE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/qrcodejump/delete";
+
+/// 发布已设置的二维码规则
+pub const MP_QRCODE_JUMP_PUBLISH_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/qrcodejump/publish";
+
+/// 长信息转短链
+pub const MP_SHORTEN_GEN_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/shorten/gen";
+
+/// 短链转长信息
+pub const MP_SHORTEN_FETCH_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/shorten/fetch";

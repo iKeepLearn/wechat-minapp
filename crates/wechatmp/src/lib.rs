@@ -8,6 +8,7 @@
 //! - 群发消息
 //! - 自动回复规则
 //! - 用户管理（标签、信息、黑名单）
+//! - 二维码与短链
 //!
 //! # 特性
 //! - 异步支持
@@ -28,6 +29,7 @@ pub use wechat_core::{
 pub mod constants;
 pub mod mp_message;
 pub mod user;
+pub mod qrcode;
 
 use std::sync::Arc;
 

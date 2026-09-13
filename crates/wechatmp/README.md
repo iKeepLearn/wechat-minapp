@@ -12,6 +12,7 @@
 - **群发消息** - 按标签/OpenID 群发、删除、状态查询、速度控制、素材上传、预览
 - **自动回复** - 获取自动回复规则
 - **用户管理** - 标签管理、用户信息、关注列表、黑名单、openid 转换
+- **二维码与短链** - 生成二维码、二维码跳转规则管理、长链短链互转
 
 ## 快速开始
 
@@ -249,6 +250,42 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+### 二维码与短链
+
+```rust
+use wechat_mp::WechatMp;
+use wechat_mp::qrcode::{QrCode, QrCodeCreateArgs, ShortenGenArgs, QrJumpAddArgs};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMp::new("your_app_id", "your_app_secret");
+    let qr = QrCode::new(client);
+
+    // 生成临时整型场景二维码
+    let temp_qr = qr.create(QrCodeCreateArgs::temporary_scene(123, 604800)).await?;
+    println!("QR ticket: {}", temp_qr.ticket);
+    println!("QR image URL: {}", temp_qr.qr_image_url());
+
+    // 生成永久字符串场景二维码
+    let perm_qr = qr.create(QrCodeCreateArgs::permanent_str_scene("scene_value")).await?;
+
+    // 长链转短链
+    let short = qr.gen_short_key(ShortenGenArgs::new("some long data")).await?;
+    println!("Short key: {:?}", short.short_key);
+
+    // 短链转长链
+    let long = qr.fetch_short_key("short_key_here").await?;
+    println!("Long data: {:?}", long.long_data);
+
+    // 增加二维码跳转规则
+    qr.add_jump_rule(QrJumpAddArgs::new("http://example.com/qr", "pages/index/index")
+        .with_appid("wx_appid")
+    ).await?;
+
+    Ok(())
+}
+```
+
 ## API 列表
 
 | 分类 | 方法 | 说明 |
@@ -285,6 +322,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | | `batch_blacklist()` / `batch_unblacklist()` | 拉黑/取消拉黑 |
 | | `get_blacklist()` | 获取黑名单列表 |
 | | `change_openid()` | 转换 openid |
+| **二维码与短链** | `create()` | 生成带参数的二维码 |
+| | `get_jump_rules()` | 获取二维码跳转规则 |
+| | `add_jump_rule()` | 增加/修改二维码跳转规则 |
+| | `delete_jump_rule()` | 删除二维码跳转规则 |
+| | `publish_jump_rule()` | 发布二维码跳转规则 |
+| | `gen_short_key()` | 长信息转短链 |
+| | `fetch_short_key()` | 短链转长信息 |
 
 ## 相关 Crates
 
