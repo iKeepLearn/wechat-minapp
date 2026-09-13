@@ -11,6 +11,7 @@
 - **订阅通知** - 发送订阅通知、模板选用/删除/列表/关键词/类目查询
 - **群发消息** - 按标签/OpenID 群发、删除、状态查询、速度控制、素材上传、预览
 - **自动回复** - 获取自动回复规则
+- **用户管理** - 标签管理、用户信息、关注列表、黑名单、openid 转换
 
 ## 快速开始
 
@@ -208,6 +209,46 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+### 用户管理
+
+```rust
+use wechat_mp::WechatMp;
+use wechat_mp::user::{User, TagCreateArgs, UserInfoArgs, UserRemarkArgs, BatchTagArgs};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+
+    // 创建标签
+    let tag = user.create_tag(TagCreateArgs::new("会员用户")).await?;
+    println!("创建标签: {:?}", tag.tag.name);
+
+    // 获取所有标签
+    let tags = user.get_tags().await?;
+    println!("标签总数: {}", tags.tags.len());
+
+    // 获取用户信息
+    let info = user.get_user_info(UserInfoArgs::new("openid")).await?;
+    println!("关注状态: {:?}", info.subscribe);
+
+    // 设置备注名
+    user.update_remark(UserRemarkArgs::new("openid", "张三")).await?;
+
+    // 批量打标签
+    user.batch_tag(BatchTagArgs::new(1, vec!["openid1".into(), "openid2".into()])).await?;
+
+    // 获取关注用户列表
+    let followers = user.get_followers(None).await?;
+    println!("关注总数: {}", followers.total);
+
+    // 拉黑用户
+    user.batch_blacklist(wechat_mp::user::OpenidListArgs::new(vec!["bad_user".into()])).await?;
+
+    Ok(())
+}
+```
+
 ## API 列表
 
 | 分类 | 方法 | 说明 |
@@ -234,6 +275,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | | `upload_news()` | 上传图文消息素材 |
 | | `preview()` | 预览消息 |
 | **自动回复** | `get_current_autoreply_info()` | 获取自动回复规则 |
+| **用户管理** | `create_tag()` / `get_tags()` / `update_tag()` / `delete_tag()` | 标签管理（增删改查） |
+| | `get_tag_fans()` | 获取标签下粉丝列表 |
+| | `batch_tag()` / `batch_untag()` | 批量打/取消标签 |
+| | `get_user_tags()` | 获取用户标签 |
+| | `get_user_info()` / `batch_get_user_info()` | 获取用户信息 |
+| | `get_followers()` | 获取关注用户列表 |
+| | `update_remark()` | 设置用户备注名 |
+| | `batch_blacklist()` / `batch_unblacklist()` | 拉黑/取消拉黑 |
+| | `get_blacklist()` | 获取黑名单列表 |
+| | `change_openid()` | 转换 openid |
 
 ## 相关 Crates
 

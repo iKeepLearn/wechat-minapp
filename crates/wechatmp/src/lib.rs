@@ -4,6 +4,10 @@
 //!
 //! - 获取访问令牌
 //! - 发送服务号模板消息
+//! - 订阅通知
+//! - 群发消息
+//! - 自动回复规则
+//! - 用户管理（标签、信息、黑名单）
 //!
 //! # 特性
 //! - 异步支持
@@ -23,6 +27,7 @@ pub use wechat_core::{
 
 pub mod constants;
 pub mod mp_message;
+pub mod user;
 
 use std::sync::Arc;
 

@@ -110,3 +110,71 @@ pub const MP_MASS_PREVIEW_END_POINT: &str =
 /// 获取自动回复规则
 pub const MP_GET_AUTOREPLY_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/get_current_autoreply_info";
+
+// ========================================
+// 用户管理 (User Management)
+// ========================================
+
+/// 创建标签
+pub const MP_TAG_CREATE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/create";
+
+/// 获取标签
+pub const MP_TAG_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/get";
+
+/// 编辑标签
+pub const MP_TAG_UPDATE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/update";
+
+/// 删除标签
+pub const MP_TAG_DELETE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/delete";
+
+/// 获取标签下粉丝列表
+pub const MP_TAG_FANS_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/user/tag/get";
+
+/// 批量打标签
+pub const MP_TAG_BATCH_ADD_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/members/batchtagging";
+
+/// 批量取消标签
+pub const MP_TAG_BATCH_REMOVE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging";
+
+/// 获取用户身上的标签列表
+pub const MP_TAG_GET_USER_TAGS_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/getidlist";
+
+/// 获取用户基本信息
+pub const MP_USER_INFO_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/user/info";
+
+/// 批量获取用户基本信息
+pub const MP_USER_BATCH_INFO_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/user/info/batchget";
+
+/// 获取关注用户列表
+pub const MP_USER_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/user/get";
+
+/// 设置用户备注名
+pub const MP_USER_UPDATE_REMARK_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/user/info/updateremark";
+
+/// 拉黑用户
+pub const MP_USER_BLACKLIST_ADD_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/members/batchblacklist";
+
+/// 取消拉黑
+pub const MP_USER_BLACKLIST_REMOVE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/members/batchunblacklist";
+
+/// 获取黑名单列表
+pub const MP_USER_BLACKLIST_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/tags/members/getblacklist";
+
+/// 转换 openid
+pub const MP_USER_CHANGE_OPENID_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/changeopenid";
