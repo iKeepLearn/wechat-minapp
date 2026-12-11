@@ -229,7 +229,7 @@ impl RequestBuilder {
     pub fn new(uri: impl Into<String>) -> Self {
         Self {
             uri: uri.into(),
-            method: Method::GET,
+            method: Method::POST,
             headers: None,
             query: None,
             body: None,
