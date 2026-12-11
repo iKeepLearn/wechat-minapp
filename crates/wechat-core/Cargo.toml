@@ -1,6 +1,6 @@
 [package]
 name = "wechat-core"
-version = "2.0.2"
+version = "2.0.3"
 edition = "2024"
 authors = ["cc <i@artista.cc>"]
 description = "微信小程序和服务号服务端API SDK - 核心功能"

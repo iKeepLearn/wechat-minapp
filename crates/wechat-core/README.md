@@ -206,7 +206,7 @@ wechat-minapp = "4"
 
 ```toml
 [dependencies]
-wechatmp = "1"
+wechatmp = "2"
 ```
 
 ## 相关 Crates
