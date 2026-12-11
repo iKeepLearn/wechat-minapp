@@ -14,6 +14,7 @@
 - **用户管理** - 标签管理、用户信息、关注列表、黑名单、openid 转换
 - **二维码与短链** - 生成二维码、二维码跳转规则管理、长链短链互转
 - **自定义菜单** - 默认菜单创建/删除/查询、个性化菜单管理
+- **素材管理** - 临时/永久素材获取、删除、列表、总数统计
 
 ## 快速开始
 
@@ -329,6 +330,50 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+### 素材管理
+
+```rust
+use wechat_mp::WechatMp;
+use wechat_mp::material::{Material, MediaType, BatchGetMaterialArgs};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMp::new("your_app_id", "your_app_secret");
+    let material = Material::new(client);
+
+    // 获取素材总数
+    let count = material.get_material_count().await?;
+    println!("图片: {}, 视频: {}, 语音: {}, 图文: {}",
+        count.image_count, count.video_count, count.voice_count, count.news_count);
+
+    // 获取素材列表
+    let list = material.batch_get_material(
+        BatchGetMaterialArgs::new(MediaType::Image, 0, 10)
+    ).await?;
+    println!("总数: {}, 本次返回: {}", list.total_count, list.item_count);
+
+    // 获取永久图文素材
+    let news = material.get_news_material("media_id").await?;
+    println!("图文数: {}", news.news_item.len());
+
+    // 获取永久视频素材
+    let video = material.get_video_material("media_id").await?;
+    println!("视频地址: {:?}", video.down_url);
+
+    // 获取二进制素材（图片/语音/缩略图）
+    let bytes = material.get_raw_material("media_id").await?;
+    println!("素材大小: {} 字节", bytes.len());
+
+    // 获取临时素材
+    let temp_bytes = material.get_temp_media("media_id").await?;
+
+    // 删除永久素材
+    material.delete_material("media_id").await?;
+
+    Ok(())
+}
+```
+
 ## API 列表
 
 | 分类 | 方法 | 说明 |
@@ -379,6 +424,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | | `add_conditional()` | 创建个性化菜单 |
 | | `del_conditional()` | 删除个性化菜单 |
 | | `try_match()` | 测试个性化菜单匹配结果 |
+| **素材管理** | `get_temp_media()` / `get_temp_media_video()` | 获取临时素材 |
+| | `get_hd_voice()` | 获取高清语音素材 |
+| | `get_news_material()` / `get_video_material()` / `get_raw_material()` | 获取永久素材 |
+| | `delete_material()` | 删除永久素材 |
+| | `batch_get_material()` | 获取素材列表 |
+| | `get_material_count()` | 获取素材总数 |
 
 ## 相关 Crates
 

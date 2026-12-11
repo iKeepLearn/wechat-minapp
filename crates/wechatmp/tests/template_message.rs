@@ -3,8 +3,10 @@ use serde_json::json;
 use std::env;
 use std::sync::Arc;
 use wechatmp::mp_message::{SendMessageArgs, TemplateMessage};
-use wechatmp::{MemoryTokenStorage, StableToken};
-use wechatmp::{ReqwestHttpClient, WechatMp};
+use wechatmp::{
+    HttpClient, MemoryTokenStore, ReqwestHttpClient, StableTokenProvider, TokenPolicy,
+    TokenProvider, TokenStore, WechatMp,
+};
 
 /// 初始化测试客户端
 fn setup_client() -> WechatMp {
@@ -12,15 +14,23 @@ fn setup_client() -> WechatMp {
 
     let app_id = env::var("WECHAT_APP_ID").expect("请设置 WECHAT_APP_ID 环境变量");
     let secret = env::var("WECHAT_APP_SECRET").expect("请设置 WECHAT_APP_SECRET 环境变量");
-    let http_client = Arc::new(ReqwestHttpClient::new());
-    let token_type = Arc::new(StableToken::new(
+
+    let http_client: Arc<dyn HttpClient> = Arc::new(ReqwestHttpClient::new());
+    let provider: Arc<dyn TokenProvider> = Arc::new(StableTokenProvider::new(
         &app_id,
         &secret,
-        false,
         http_client.clone(),
     ));
-    let token_storage = Arc::new(MemoryTokenStorage::new(token_type));
-    WechatMp::custom(http_client, token_storage)
+    let store: Arc<dyn TokenStore> = Arc::new(MemoryTokenStore::new());
+
+    WechatMp::custom(
+        app_id,
+        secret,
+        http_client,
+        provider,
+        store,
+        TokenPolicy::default(),
+    )
 }
 
 #[test]
@@ -97,44 +107,38 @@ async fn test_send_message() {
         .touser(openid)
         .template_id(template_id)
         .data(json!({
-              "first": {
-          "value": "测试",
-          "color": "#bd2638",
-        },
-        "keyword1": {
-          "value": "2026-06-01",
-          "color": "#173177",
-        },
-        "keyword2": {
-          "value": "测试标题",
-          "color": "#173177",
-        },
-        "keyword3": {
-          "value": "测试内容",
-          "color": "#173177",
-        },
-
-        "remark": {
-          "value": "有新私信",
-          "color": "#e2244e",
-        },
-          }))
+            "first": {
+                "value": "测试",
+                "color": "#bd2638",
+            },
+            "keyword1": {
+                "value": "2026-06-01",
+                "color": "#173177",
+            },
+            "keyword2": {
+                "value": "测试标题",
+                "color": "#173177",
+            },
+            "keyword3": {
+                "value": "测试内容",
+                "color": "#173177",
+            },
+            "remark": {
+                "value": "有新私信",
+                "color": "#e2244e",
+            },
+        }))
         .build()
         .unwrap();
 
     let result = template_message.send_message(args).await;
-
-    if result.is_err() {
-        eprintln!("Error: {:?}", result);
+    if let Err(ref err) = result {
+        eprintln!("Error: {:?}", err);
     }
 
-    // assert!(&result.is_ok());
-
-    let response = result.unwrap();
-    tokio::fs::write(
-        "test_mp_message_response.json",
-        serde_json::to_string_pretty(&response).unwrap(),
-    )
-    .await
-    .expect("Failed to write response to file");
+    let response = result.expect("send_message should succeed");
+    let formatted = serde_json::to_string_pretty(&response).expect("serialize response");
+    tokio::fs::write("test_mp_message_response.json", formatted)
+        .await
+        .expect("Failed to write response to file");
 }

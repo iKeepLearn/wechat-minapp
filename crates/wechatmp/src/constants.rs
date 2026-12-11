@@ -242,3 +242,39 @@ pub const MP_MENU_DEL_CONDITIONAL_END_POINT: &str =
 /// 测试个性化菜单匹配结果
 pub const MP_MENU_TRY_MATCH_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/menu/trymatch";
+
+// ========================================
+// 素材管理 (Material)
+// ========================================
+
+/// 新增临时素材
+pub const MP_MEDIA_UPLOAD_TEMP_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/media/upload";
+
+/// 获取临时素材
+pub const MP_MEDIA_GET_TEMP_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/media/get";
+
+/// 获取高清语音素材
+pub const MP_MEDIA_GET_HD_VOICE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/media/get/jssdk";
+
+/// 上传永久素材
+pub const MP_MATERIAL_ADD_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/material/add_material";
+
+/// 删除永久素材
+pub const MP_MATERIAL_DELETE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/material/del_material";
+
+/// 获取永久素材
+pub const MP_MATERIAL_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/material/get_material";
+
+/// 获取素材列表
+pub const MP_MATERIAL_BATCH_GET_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/material/batchget_material";
+
+/// 获取素材总数
+pub const MP_MATERIAL_GET_COUNT_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/material/get_materialcount";
