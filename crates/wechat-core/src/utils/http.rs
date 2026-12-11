@@ -100,6 +100,27 @@ pub struct MultipartField {
     pub data: Vec<u8>,
 }
 
+impl MultipartField {
+    pub fn new(name: impl Into<String>, data: impl Into<Vec<u8>>) -> Self {
+        Self {
+            name: name.into(),
+            filename: None,
+            content_type: None,
+            data: data.into(),
+        }
+    }
+
+    pub fn filename(mut self, filename: impl Into<String>) -> Self {
+        self.filename = Some(filename.into());
+        self
+    }
+
+    pub fn content_type(mut self, content_type: impl Into<String>) -> Self {
+        self.content_type = Some(content_type.into());
+        self
+    }
+}
+
 fn validate_header_token(val: &str, field_name: &str) -> Result<()> {
     if val.contains('\r') || val.contains('\n') || val.contains('\0') {
         return Err(Error::InvalidParameter(format!(
@@ -127,7 +148,7 @@ pub fn build_multipart_body(boundary: &str, fields: &[MultipartField]) -> Result
             Some(filename) => {
                 buf.extend_from_slice(
                     format!(
-                        "Content-Disposition: form-data; name={name}; filename={filename}\r\n",
+                        "Content-Disposition: form-data; name=\"{name}\"; filename=\"{filename}\"\r\n",
                         name = field.name,
                         filename = filename
                     )
@@ -137,7 +158,7 @@ pub fn build_multipart_body(boundary: &str, fields: &[MultipartField]) -> Result
             None => {
                 buf.extend_from_slice(
                     format!(
-                        "Content-Disposition: form-data; name={name}\r\n",
+                        "Content-Disposition: form-data; name=\"{name}\"\r\n",
                         name = field.name
                     )
                     .as_bytes(),
@@ -319,6 +340,7 @@ impl<T> MpResponse<T> {
 
 pub trait ResponseExt {
     fn ensure_success(&self) -> Result<()>;
+    fn to_raw(self) -> Result<Vec<u8>>;
     fn into_bytes(self) -> Vec<u8>;
     fn to_json<T: DeserializeOwned + fmt::Debug>(self) -> Result<T>;
 }
@@ -334,6 +356,16 @@ impl ResponseExt for Response<Vec<u8>> {
             Err(Error::InternalServer(format!(
                 "unexpected http status {status}: {snippet}"
             )))
+        }
+    }
+
+    fn to_raw(self) -> Result<Vec<u8>> {
+        if self.status().is_success() {
+            Ok(self.into_body())
+        } else {
+            let (_parts, body) = self.into_parts();
+            let message = String::from_utf8_lossy(&body.to_vec()).to_string();
+            Err(Error::InternalServer(message))
         }
     }
 

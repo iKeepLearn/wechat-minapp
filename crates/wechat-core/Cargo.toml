@@ -1,6 +1,6 @@
 [package]
 name = "wechat-core"
-version = "2.0.1"
+version = "2.0.2"
 edition = "2024"
 authors = ["cc <i@artista.cc>"]
 description = "微信小程序和服务号服务端API SDK - 核心功能"
@@ -49,10 +49,10 @@ url.workspace = true
 reqwest = { version = "0.13", default-features = false, features = ["json"], optional = true }
 
 # 可选依赖：加解密工具
-aes = { version = "0.9", optional = true, fetures = ["block-padding"] }
+aes = { version = "0.9.4", optional = true, fetures = ["block-padding"] }
 cbc = { version = "0.2", features = ["alloc"], optional = true }
 generic-array = { version = "1.4", optional = true }
-sha2 = { version = "0.11", optional = true }
+sha2 = { version = "0.11.3", optional = true }
 hmac = { version = "0.13", optional = true }
 base64 = { version = "0.23", optional = true }
 hex = { version = "0.4", optional = true }

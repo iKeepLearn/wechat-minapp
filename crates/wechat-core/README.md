@@ -61,24 +61,36 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ```rust
 use std::sync::Arc;
-use wechat_core::client::{
-    HttpClient, MemoryTokenStorage, NonStableToken, ReqwestHttpClient, TokenStorage,
-    WechatCore,
+use wechat_core::{
+    HttpClient, MemoryTokenStore, client::ReqwestHttpClient, NonStableTokenProvider, TokenPolicy,
+    TokenProvider, TokenStore,WechatCore,
 };
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // 使用自定义 HTTP 客户端
     let http_client: Arc<dyn HttpClient> = Arc::new(ReqwestHttpClient::new());
-    
-    // 使用普通版 Token（而非稳定版）
-    let token_type = Arc::new(NonStableToken::new("app_id", "secret", http_client.clone()));
-    
+
+     // 使用普通版 Token（而非稳定版）
+    let provider: Arc<dyn TokenProvider> = Arc::new(NonStableTokenProvider::new(
+        &app_id,
+        &secret,
+        http_client.clone(),
+    ));
+
     // 使用内存存储
-    let token_storage: Arc<dyn TokenStorage> = Arc::new(MemoryTokenStorage::new(token_type));
-    
+    let store: Arc<dyn TokenStore> = Arc::new(MemoryTokenStore::new());
+
     // 创建自定义客户端
-    let client = WechatCore::custom(http_client, token_storage);
+    let client = WechatCore::custom(
+        app_id,
+        secret,
+        http_client,
+        provider,
+        store,
+        TokenPolicy::default(),
+    );
+
     
     let token = client.token().await?;
     println!("Access Token: {}", token);
@@ -185,7 +197,7 @@ match result {
 
 ```toml
 [dependencies]
-wechat-minapp = "4.0"
+wechat-minapp = "4"
 ```
 
 ## 使用 wechatmp
@@ -194,7 +206,7 @@ wechat-minapp = "4.0"
 
 ```toml
 [dependencies]
-wechatmp = "1.0"
+wechatmp = "1"
 ```
 
 ## 相关 Crates
