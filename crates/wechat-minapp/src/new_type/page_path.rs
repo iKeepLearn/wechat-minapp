@@ -25,8 +25,9 @@ impl PagePath {
         }
 
         // 检查是否包含保留参数
-        let url = parse_url(format!("{}/{}", constants::END_POINT_BASE_URL, path))?;
-        let query_pairs = parse_query(url)?;
+        let url = format!("{}/{}", constants::END_POINT_BASE_URL, path);
+        let url = parse_url(&url)?;
+        let query_pairs = parse_query(url.as_str())?;
         if query_pairs
             .iter()
             .any(|item| item.0.contains("scancode_time"))

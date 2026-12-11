@@ -33,14 +33,14 @@
 //!
 //!     // 生成小程序码
 //!     let qr_code = qr.unlimited_qr_code(args).await?;
-//!     
+//!
 //!     // 获取小程序码图片数据
 //!     let buffer = qr_code.buffer();
 //!     println!("生成的小程序码大小: {} bytes", buffer.len());
 //!
 //!     // 可以将 buffer 保存为文件或直接返回给前端
 //!     // std::fs::write("qrcode.png", buffer)?;
-//!     
+//!
 //!     Ok(())
 //! }
 //! ```
@@ -81,7 +81,7 @@
 //!     .unwrap();
 //!     // 生成小程序码
 //!     let qr_code = qr.unlimited_qr_code(args).await?;
-//!     
+//!
 //!     // 获取小程序码图片数据
 //!     let buffer = qr_code.buffer();
 //!     Ok(())
@@ -108,7 +108,7 @@
 //!     .unwrap();
 //!     // 生成小程序码
 //!     let qr_code = qr.unlimited_qr_code(args).await?;
-//!     
+//!
 //!     // 获取小程序码图片数据
 //!     let buffer = qr_code.buffer();
 //!     Ok(())
@@ -127,13 +127,14 @@
 //! 建议在生产环境中妥善处理这些错误。
 
 use super::{MinappEnvVersion, Qr, QrCode, Rgb};
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::{Result, Error};
 use crate::constants;
 use crate::new_type::{NonQueryPagePath, SceneString};
 use http::header::CONTENT_TYPE;
+use http::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use tracing::debug;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
+use wechat_core::{Error, Result};
 
 /// 无限制小程序码生成参数
 ///
@@ -355,14 +356,14 @@ impl Qr {
     ///
     ///     // 生成小程序码
     ///     let qr_code = qr.unlimited_qr_code(args).await?;
-    ///     
+    ///
     ///     // 获取小程序码图片数据
     ///     let buffer = qr_code.buffer();
     ///     println!("生成的小程序码大小: {} bytes", buffer.len());
     ///
     ///     // 可以将 buffer 保存为文件或直接返回给前端
     ///     // std::fs::write("qrcode.png", buffer)?;
-    ///     
+    ///
     ///     Ok(())
     /// }
     /// ```
@@ -380,10 +381,12 @@ impl Qr {
             "access_token":self.client.token().await?
         });
 
-        let headers = serde_json::json!({
-            "encoding":"null",
-            CONTENT_TYPE.to_string():"application/json"
-        });
+        let mut headers = HeaderMap::new();
+        let encoding_value = HeaderValue::from_str("null").map_err(|e| Error::Http(e.into()))?;
+        let content_type_value =
+            HeaderValue::from_str("application/json").map_err(|e| Error::Http(e.into()))?;
+        headers.insert("encoding", encoding_value);
+        headers.insert(CONTENT_TYPE, content_type_value);
 
         let body = serde_json::to_value(UnlimitedQrCodeArgs {
             page: args.page,
