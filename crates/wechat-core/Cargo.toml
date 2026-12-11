@@ -1,34 +1,64 @@
 [package]
 name = "wechat-core"
-version = "1.0.4"
+version = "2.0.1"
 edition = "2024"
 authors = ["cc <i@artista.cc>"]
 description = "微信小程序和服务号服务端API SDK - 核心功能"
 license = "MIT"
-homepage = "https://github.com/ikeeplearn/wechat-minapp"
+homepage = "https://crates.io/crates/wechat-core"
 repository = "https://github.com/ikeeplearn/wechat-minapp"
 categories = ["asynchronous", "web-programming"]
 keywords = ["minapp", "wechat"]
 
+[features]
+default = ["reqwest-rustls", "crypto", "tracing"]
+
+# 默认异步 HTTP 客户端（基于 reqwest 0.13）
+reqwest-client = ["dep:reqwest"]
+reqwest-rustls = ["reqwest-client", "reqwest?/rustls"]
+reqwest-native-tls = ["reqwest-client", "reqwest?/native-tls"]
+
+# 加密与签名工具（AES-128-CBC / HMAC-SHA256）
+crypto = [
+    "dep:aes",
+    "dep:cbc",
+    "dep:sha2",
+    "dep:hmac",
+    "dep:base64",
+    "dep:hex",
+]
+
+# 可观测性日志/追踪
+tracing = ["dep:tracing"]
+
+# 常用能力一键开启
+full = ["reqwest-rustls", "crypto", "tracing"]
+
 [dependencies]
+# 核心运行时中立抽象与数据结构
+async-lock = "3"
+async-trait = "0.1"
 http.workspace = true
-url.workspace = true
-serde_repr.workspace = true
-strum.workspace = true
+jiff.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
-tracing.workspace = true
-tokio = { version = "1.52.3", features = ["sync"] }
-chrono = { version  = "0.4.45", features = ["serde"] }
-reqwest = { version = "0.13.4", features = ["json"] }
-async-trait = "0.1.89"
-aes = "0.9.1"
-base64 = "^0.22.1"
-cbc = { version = "0.2.1", features = ["alloc"] }
-hex = "0.4.3"
-hmac = "0.13.0"
-sha2 = "0.11.0"
+url.workspace = true
+
+# 可选依赖：HTTP 客户端
+reqwest = { version = "0.13", default-features = false, features = ["json"], optional = true }
+
+# 可选依赖：加解密工具
+aes = { version = "0.9", optional = true, fetures = ["block-padding"] }
+cbc = { version = "0.2", features = ["alloc"], optional = true }
+generic-array = { version = "1.4", optional = true }
+sha2 = { version = "0.11", optional = true }
+hmac = { version = "0.13", optional = true }
+base64 = { version = "0.23", optional = true }
+hex = { version = "0.4", optional = true }
+
+# 可选依赖：日志
+tracing = { version = "0.1", optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.0", features = ["full"] }
+futures-lite = "2"
