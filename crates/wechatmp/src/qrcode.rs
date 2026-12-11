@@ -121,7 +121,7 @@ impl QrCodeCreateArgs {
                 }
                 if matches!(self.action_name, QrCodeAction::QrLimitScene) {
                     let id = self.scene_id.unwrap();
-                    if id < 1 || id > 100000 {
+                    if !(1..=100000).contains(&id) {
                         return Err(Error::InvalidParameter(
                             "永久二维码 scene_id 必须在 1-100000 之间".to_string(),
                         ));
@@ -264,12 +264,12 @@ impl QrJumpGetArgs {
                             "get_type=1 时 prefix_list 必传".to_string(),
                         ));
                     }
-                    if let Some(list) = &self.prefix_list {
-                        if list.len() > 200 {
-                            return Err(Error::InvalidParameter(
-                                "prefix_list 最多 200 个".to_string(),
-                            ));
-                        }
+                    if let Some(list) = &self.prefix_list
+                        && list.len() > 200
+                    {
+                        return Err(Error::InvalidParameter(
+                            "prefix_list 最多 200 个".to_string(),
+                        ));
                     }
                 }
                 2 => {
@@ -278,12 +278,10 @@ impl QrJumpGetArgs {
                             "get_type=2 时 page_num 和 page_size 必传".to_string(),
                         ));
                     }
-                    if let Some(size) = self.page_size {
-                        if size > 200 {
-                            return Err(Error::InvalidParameter(
-                                "page_size 最大为 200".to_string(),
-                            ));
-                        }
+                    if let Some(size) = self.page_size
+                        && size > 200
+                    {
+                        return Err(Error::InvalidParameter("page_size 最大为 200".to_string()));
                     }
                 }
                 0 => {}
@@ -414,16 +412,12 @@ impl QrJumpAddArgs {
             return Err(Error::InvalidParameter("path 不能为空".to_string()));
         }
         if self.is_edit != 0 && self.is_edit != 1 {
-            return Err(Error::InvalidParameter(
-                "is_edit 只能是 0 或 1".to_string(),
-            ));
+            return Err(Error::InvalidParameter("is_edit 只能是 0 或 1".to_string()));
         }
-        if let Some(urls) = &self.debug_url {
-            if urls.len() > 5 {
-                return Err(Error::InvalidParameter(
-                    "debug_url 至多 5 个".to_string(),
-                ));
-            }
+        if let Some(urls) = &self.debug_url
+            && urls.len() > 5
+        {
+            return Err(Error::InvalidParameter("debug_url 至多 5 个".to_string()));
         }
         Ok(())
     }
@@ -654,7 +648,8 @@ impl QrCode {
             body["appid"] = serde_json::Value::String(appid.clone());
         }
         if let Some(open_version) = args.open_version {
-            body["open_version"] = serde_json::Value::Number(serde_json::Number::from(open_version));
+            body["open_version"] =
+                serde_json::Value::Number(serde_json::Number::from(open_version));
         }
         if let Some(debug_url) = &args.debug_url {
             body["debug_url"] = serde_json::to_value(debug_url)?;
@@ -868,7 +863,9 @@ mod tests {
         let args = QrJumpGetArgs::new();
         assert!(args.validate().is_ok());
 
-        let args = QrJumpGetArgs::new().with_get_type(1).with_prefix_list(vec!["p1".into()]);
+        let args = QrJumpGetArgs::new()
+            .with_get_type(1)
+            .with_prefix_list(vec!["p1".into()]);
         assert!(args.validate().is_ok());
 
         let args = QrJumpGetArgs::new().with_get_type(2).with_page(1, 20);
@@ -948,8 +945,7 @@ mod tests {
 
     #[test]
     fn test_shorten_fetch_response() {
-        let json =
-            r#"{"errcode":0,"errmsg":"ok","long_data":"hello","create_time":1234567890,"expire_seconds":86400}"#;
+        let json = r#"{"errcode":0,"errmsg":"ok","long_data":"hello","create_time":1234567890,"expire_seconds":86400}"#;
         let resp: ShortenFetchResponse = serde_json::from_str(json).unwrap();
         assert!(resp.is_success());
         assert_eq!(resp.long_data.as_deref(), Some("hello"));
@@ -980,8 +976,7 @@ mod tests {
 
     #[test]
     fn test_qr_code_create_response_deserialize() {
-        let json =
-            r#"{"ticket":"test_ticket","expire_seconds":604800,"url":"http://weixin.qq.com/q/test"}"#;
+        let json = r#"{"ticket":"test_ticket","expire_seconds":604800,"url":"http://weixin.qq.com/q/test"}"#;
         let resp: QrCodeCreateResponse = serde_json::from_str(json).unwrap();
         assert_eq!(resp.ticket, "test_ticket");
         assert_eq!(resp.expire_seconds, Some(604800));

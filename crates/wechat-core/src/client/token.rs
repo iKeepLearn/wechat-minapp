@@ -74,10 +74,7 @@ pub(crate) fn is_token_valid_at(
 #[derive(Deserialize)]
 pub(crate) struct AccessTokenWire {
     pub access_token: String,
-    #[serde(
-        deserialize_with = "deserialize_expires_at",
-        rename = "expires_in"
-    )]
+    #[serde(deserialize_with = "deserialize_expires_at", rename = "expires_in")]
     pub expires_at: Timestamp,
 }
 

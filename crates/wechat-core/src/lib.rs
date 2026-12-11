@@ -5,12 +5,12 @@ pub mod constants;
 pub mod error;
 pub mod utils;
 
-pub use client::{
-    AccessToken, AppConfig, AuthedRequestSpec, Clock, HttpClient, MemoryTokenStore,
-    NonStableTokenProvider, StableTokenProvider, SystemClock, TokenKind, TokenManager,
-    TokenPolicy, TokenProvider, TokenSnapshot, TokenStore, WechatCore, WechatCoreBuilder,
-    WechatCoreConfig, append_access_token_query,
-};
 #[cfg(feature = "reqwest-client")]
 pub use client::ReqwestHttpClient;
+pub use client::{
+    AccessToken, AppConfig, AuthedRequestSpec, Clock, HttpClient, MemoryTokenStore,
+    NonStableTokenProvider, StableTokenProvider, SystemClock, TokenKind, TokenManager, TokenPolicy,
+    TokenProvider, TokenSnapshot, TokenStore, WechatCore, WechatCoreBuilder, WechatCoreConfig,
+    append_access_token_query,
+};
 pub use error::{Error, ErrorCode, Result};

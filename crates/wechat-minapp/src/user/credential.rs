@@ -1,12 +1,12 @@
-use super::user_info::{UserBuilder, UserInfo};
 use super::User;
+use super::user_info::{UserBuilder, UserInfo};
 use crate::constants;
 use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::from_slice;
 use tracing::{debug, instrument};
-use wechat_core::utils::{aes_decrypt, hmac_sha256, RequestBuilder, ResponseExt};
 use wechat_core::Result;
+use wechat_core::utils::{RequestBuilder, ResponseExt, aes_decrypt, hmac_sha256};
 
 #[derive(Serialize, Deserialize, Clone)]
 pub struct Credential {

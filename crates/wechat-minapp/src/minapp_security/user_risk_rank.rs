@@ -256,9 +256,7 @@ impl UserRiskRankArgsBuilder {
             .ok_or_else(|| Error::InvalidParameter("client_ip 是必填参数".to_string()))?;
 
         if client_ip.is_empty() {
-            return Err(Error::InvalidParameter(
-                "client_ip 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("client_ip 不能为空".to_string()));
         }
 
         if openid.is_empty() {
@@ -285,11 +283,7 @@ impl UserRiskRankArgs {
     }
 
     /// 快速创建基本参数
-    pub fn new(
-        openid: impl Into<String>,
-        scene: RiskScene,
-        client_ip: impl Into<String>,
-    ) -> Self {
+    pub fn new(openid: impl Into<String>, scene: RiskScene, client_ip: impl Into<String>) -> Self {
         Self {
             appid: String::new(),
             openid: openid.into(),
@@ -308,9 +302,7 @@ impl UserRiskRankArgs {
             return Err(Error::InvalidParameter("openid 不能为空".to_string()));
         }
         if self.client_ip.is_empty() {
-            return Err(Error::InvalidParameter(
-                "client_ip 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("client_ip 不能为空".to_string()));
         }
         Ok(())
     }
@@ -349,12 +341,16 @@ impl UserRiskRankResult {
 
     /// 检查是否为低风险（0 或 1）
     pub fn is_low_risk(&self) -> bool {
-        self.get_risk_rank().map(|r| r.is_low_risk()).unwrap_or(false)
+        self.get_risk_rank()
+            .map(|r| r.is_low_risk())
+            .unwrap_or(false)
     }
 
     /// 检查是否为高风险（3 或 4）
     pub fn is_high_risk(&self) -> bool {
-        self.get_risk_rank().map(|r| r.is_high_risk()).unwrap_or(false)
+        self.get_risk_rank()
+            .map(|r| r.is_high_risk())
+            .unwrap_or(false)
     }
 }
 

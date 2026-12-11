@@ -42,12 +42,12 @@
 //! ```
 
 use super::TemplateMessage;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::{Result, Error};
 use crate::constants;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tracing::debug;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
+use wechat_core::{Error, Result};
 
 /// 订阅消息
 ///
@@ -203,13 +203,13 @@ impl SendMessageArgsBuilder {
 
                 if let Value::Object(item) = value {
                     if let Some(val) = item.get("value") {
-                        if let Value::String(s) = val {
-                            if s.chars().count() > 50 {
-                                return Err(Error::InvalidParameter(format!(
-                                    "字段'{}'的值长度不能超过50个字符",
-                                    key
-                                )));
-                            }
+                        if let Value::String(s) = val
+                            && s.chars().count() > 50
+                        {
+                            return Err(Error::InvalidParameter(format!(
+                                "字段'{}'的值长度不能超过50个字符",
+                                key
+                            )));
                         }
                     } else {
                         return Err(Error::InvalidParameter(format!(

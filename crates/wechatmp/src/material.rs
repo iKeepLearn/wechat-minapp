@@ -149,12 +149,12 @@ impl AddMaterialArgs {
         if self.data.is_empty() {
             return Err(Error::InvalidParameter("文件数据不能为空".to_string()));
         }
-        if matches!(self.r#type, MediaType::Video) {
-            if self.title.is_none() || self.introduction.is_none() {
-                return Err(Error::InvalidParameter(
-                    "视频素材必须提供 title 和 introduction".to_string(),
-                ));
-            }
+        if matches!(self.r#type, MediaType::Video)
+            && (self.title.is_none() || self.introduction.is_none())
+        {
+            return Err(Error::InvalidParameter(
+                "视频素材必须提供 title 和 introduction".to_string(),
+            ));
         }
         Ok(())
     }

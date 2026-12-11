@@ -229,9 +229,7 @@ impl MediaSecCheckArgs {
     /// 验证参数是否有效
     pub fn validate(&self) -> Result<()> {
         if self.media_url.is_empty() {
-            return Err(Error::InvalidParameter(
-                "media_url 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("media_url 不能为空".to_string()));
         }
 
         if !self.media_url.starts_with("http://") && !self.media_url.starts_with("https://") {

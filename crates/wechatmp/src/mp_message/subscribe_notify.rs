@@ -4,11 +4,11 @@
 //! [官方文档 - 订阅通知](https://developers.weixin.qq.com/doc/service/api/notify/notify)
 
 use crate::constants;
+use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
 use wechat_core::Result;
-use http::Method;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
 
 use crate::WechatMp;
 
@@ -306,7 +306,10 @@ impl SubscribeNotify {
         start: i32,
         limit: i32,
     ) -> Result<GetPubTemplateTitlesResponse> {
-        debug!("get pub template titles ids: {}, start: {}, limit: {}", ids, start, limit);
+        debug!(
+            "get pub template titles ids: {}, start: {}, limit: {}",
+            ids, start, limit
+        );
 
         let query = serde_json::json!({
             "access_token": self.client.token().await?,

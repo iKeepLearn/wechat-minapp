@@ -132,12 +132,12 @@
 //! 建议在生产环境中妥善处理这些错误。
 
 use super::Qr;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::{Result, Error};
 use crate::constants;
 use crate::new_type::PagePath;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
+use wechat_core::{Error, Result};
 
 /// 二维码图片数据
 ///

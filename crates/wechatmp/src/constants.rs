@@ -72,16 +72,13 @@ pub const MP_MASS_SEND_ALL_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/message/mass/sendall";
 
 /// 根据 OpenID 群发消息
-pub const MP_MASS_SEND_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/message/mass/send";
+pub const MP_MASS_SEND_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/message/mass/send";
 
 /// 删除群发消息
-pub const MP_MASS_DELETE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/message/mass/delete";
+pub const MP_MASS_DELETE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/message/mass/delete";
 
 /// 查询群发消息发送状态
-pub const MP_MASS_GET_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/message/mass/get";
+pub const MP_MASS_GET_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/message/mass/get";
 
 /// 获取群发速度
 pub const MP_MASS_SPEED_GET_END_POINT: &str =
@@ -96,8 +93,7 @@ pub const MP_MEDIA_UPLOAD_NEWS_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/media/uploadnews";
 
 /// 上传发表内容中的图片
-pub const MP_MEDIA_UPLOAD_IMG_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/media/uploadimg";
+pub const MP_MEDIA_UPLOAD_IMG_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/media/uploadimg";
 
 /// 预览消息
 pub const MP_MASS_PREVIEW_END_POINT: &str =
@@ -116,24 +112,19 @@ pub const MP_GET_AUTOREPLY_END_POINT: &str =
 // ========================================
 
 /// 创建标签
-pub const MP_TAG_CREATE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/tags/create";
+pub const MP_TAG_CREATE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/tags/create";
 
 /// 获取标签
-pub const MP_TAG_GET_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/tags/get";
+pub const MP_TAG_GET_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/tags/get";
 
 /// 编辑标签
-pub const MP_TAG_UPDATE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/tags/update";
+pub const MP_TAG_UPDATE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/tags/update";
 
 /// 删除标签
-pub const MP_TAG_DELETE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/tags/delete";
+pub const MP_TAG_DELETE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/tags/delete";
 
 /// 获取标签下粉丝列表
-pub const MP_TAG_FANS_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/user/tag/get";
+pub const MP_TAG_FANS_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/user/tag/get";
 
 /// 批量打标签
 pub const MP_TAG_BATCH_ADD_END_POINT: &str =
@@ -144,20 +135,17 @@ pub const MP_TAG_BATCH_REMOVE_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging";
 
 /// 获取用户身上的标签列表
-pub const MP_TAG_GET_USER_TAGS_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/tags/getidlist";
+pub const MP_TAG_GET_USER_TAGS_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/tags/getidlist";
 
 /// 获取用户基本信息
-pub const MP_USER_INFO_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/user/info";
+pub const MP_USER_INFO_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/user/info";
 
 /// 批量获取用户基本信息
 pub const MP_USER_BATCH_INFO_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/user/info/batchget";
 
 /// 获取关注用户列表
-pub const MP_USER_GET_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/user/get";
+pub const MP_USER_GET_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/user/get";
 
 /// 设置用户备注名
 pub const MP_USER_UPDATE_REMARK_END_POINT: &str =
@@ -176,24 +164,20 @@ pub const MP_USER_BLACKLIST_GET_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/tags/members/getblacklist";
 
 /// 转换 openid
-pub const MP_USER_CHANGE_OPENID_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/changeopenid";
+pub const MP_USER_CHANGE_OPENID_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/changeopenid";
 
 // ========================================
 // 二维码与短链 (QR Code & Short Link)
 // ========================================
 
 /// 生成带参数的二维码
-pub const MP_QRCODE_CREATE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/qrcode/create";
+pub const MP_QRCODE_CREATE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/qrcode/create";
 
 /// 获取已设置的二维码规则
-pub const MP_QRCODE_JUMP_GET_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/qrcodejump/get";
+pub const MP_QRCODE_JUMP_GET_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/qrcodejump/get";
 
 /// 增加或修改二维码规则
-pub const MP_QRCODE_JUMP_ADD_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/qrcodejump/add";
+pub const MP_QRCODE_JUMP_ADD_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/qrcodejump/add";
 
 /// 删除已设置的二维码规则
 pub const MP_QRCODE_JUMP_DELETE_END_POINT: &str =
@@ -204,32 +188,27 @@ pub const MP_QRCODE_JUMP_PUBLISH_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/qrcodejump/publish";
 
 /// 长信息转短链
-pub const MP_SHORTEN_GEN_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/shorten/gen";
+pub const MP_SHORTEN_GEN_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/shorten/gen";
 
 /// 短链转长信息
-pub const MP_SHORTEN_FETCH_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/shorten/fetch";
+pub const MP_SHORTEN_FETCH_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/shorten/fetch";
 
 // ========================================
 // 自定义菜单 (Custom Menu)
 // ========================================
 
 /// 创建自定义菜单
-pub const MP_MENU_CREATE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/menu/create";
+pub const MP_MENU_CREATE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/menu/create";
 
 /// 删除自定义菜单
-pub const MP_MENU_DELETE_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/menu/delete";
+pub const MP_MENU_DELETE_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/menu/delete";
 
 /// 查询自定义菜单信息（含官网设置）
 pub const MP_MENU_GET_CURRENT_SELFMENU_INFO_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/get_current_selfmenu_info";
 
 /// 获取自定义菜单配置（API 设置的菜单）
-pub const MP_MENU_GET_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/menu/get";
+pub const MP_MENU_GET_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/menu/get";
 
 /// 创建个性化菜单
 pub const MP_MENU_ADD_CONDITIONAL_END_POINT: &str =
@@ -240,20 +219,17 @@ pub const MP_MENU_DEL_CONDITIONAL_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/menu/delconditional";
 
 /// 测试个性化菜单匹配结果
-pub const MP_MENU_TRY_MATCH_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/menu/trymatch";
+pub const MP_MENU_TRY_MATCH_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/menu/trymatch";
 
 // ========================================
 // 素材管理 (Material)
 // ========================================
 
 /// 新增临时素材
-pub const MP_MEDIA_UPLOAD_TEMP_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/media/upload";
+pub const MP_MEDIA_UPLOAD_TEMP_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/media/upload";
 
 /// 获取临时素材
-pub const MP_MEDIA_GET_TEMP_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/media/get";
+pub const MP_MEDIA_GET_TEMP_END_POINT: &str = "https://api.weixin.qq.com/cgi-bin/media/get";
 
 /// 获取高清语音素材
 pub const MP_MEDIA_GET_HD_VOICE_END_POINT: &str =

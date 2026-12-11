@@ -154,9 +154,7 @@ impl TokenManager {
             }
         }
 
-        if !explicit_force_refresh
-            && let Some(valid) = self.read_valid_snapshot()
-        {
+        if !explicit_force_refresh && let Some(valid) = self.read_valid_snapshot() {
             return Ok(valid);
         }
 
@@ -327,7 +325,11 @@ mod tests {
             }
             let retry_results = join_all(retry_futs).await;
             assert_eq!(provider.calls.load(Ordering::SeqCst), 3);
-            assert!(retry_results.iter().all(|r| r.as_ref().unwrap().generation == 3));
+            assert!(
+                retry_results
+                    .iter()
+                    .all(|r| r.as_ref().unwrap().generation == 3)
+            );
         });
     }
 
@@ -342,13 +344,8 @@ mod tests {
                 failure_cooldown: SignedDuration::from_millis(100),
                 max_failure_cooldown: SignedDuration::from_millis(500),
             };
-            let manager = TokenManager::with_options(
-                provider.clone(),
-                store,
-                policy,
-                clock.clone(),
-                false,
-            );
+            let manager =
+                TokenManager::with_options(provider.clone(), store, policy, clock.clone(), false);
 
             provider.fail_next.store(true, Ordering::SeqCst);
             assert!(matches!(

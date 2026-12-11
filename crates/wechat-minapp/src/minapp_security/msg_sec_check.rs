@@ -50,11 +50,11 @@
 //! ```
 
 use super::{Label, MinappSecurity, Suggest};
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::{Result, Error};
 use crate::constants;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
+use wechat_core::{Error, Result};
 
 /// 内容安全检测场景
 ///

@@ -41,7 +41,7 @@ fn test_short_link_args_build_success() {
 
     assert_eq!(args.path(), "pages/index/index");
     assert!(args.page_title().is_none());
-    assert_eq!(args.is_permanent(), false);
+    assert!(!args.is_permanent());
 }
 
 #[test]
@@ -53,7 +53,7 @@ fn test_short_link_args_build_with_all_fields() {
 
     assert_eq!(args.path(), "pages/detail/detail");
     assert_eq!(args.page_title(), Some("page title".to_string()));
-    assert_eq!(args.is_permanent(), true);
+    assert!(args.is_permanent());
 }
 
 #[test]

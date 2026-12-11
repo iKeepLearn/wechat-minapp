@@ -7,31 +7,31 @@
 //! - [`mass_message`] 群发消息 API（标签/OpenID群发、删除、状态查询、速度控制、素材上传、预览）
 //! - [`autoreply`] 自动回复规则查询
 //!
-pub mod send_message;
-pub mod template;
-pub mod subscribe_notify;
-pub mod mass_message;
 pub mod autoreply;
+pub mod mass_message;
+pub mod send_message;
+pub mod subscribe_notify;
+pub mod template;
 
-pub use send_message::SendMessageArgs;
-pub use template::{
-    BlockMsgInfo, GetAllTemplatesResponse, GetIndustryResponse, IndustryInfo, MpResponse,
-    QueryBlockTmplMsgArgs, QueryBlockTmplMsgResponse, SetIndustryArgs, SubscribeMiniprogram,
-    TemplateInfo, TemplateSubscribeArgs,
+pub use autoreply::{
+    AutoReply, AutoReplyContent, AutoReplyInfoResponse, KeywordAutoReplyInfo, KeywordRule,
+    NewsArticle, NewsInfo, ReplyInfo,
 };
+pub use mass_message::{
+    Article, DeleteMassMsgArgs, GetSpeedResponse, MassMessage, MassMsgGetArgs, MassMsgGetResponse,
+    MassSendResponse, PreviewResponse, SetSpeedArgs, UploadNewsMsgArgs, UploadNewsMsgResponse,
+};
+pub use send_message::SendMessageArgs;
 pub use subscribe_notify::{
     AddTemplateArgs, AddTemplateResponse, CategoryInfo, DelTemplateArgs, GetCategoryResponse,
     GetPubTemplateTitlesResponse, GetTemplateKeywordsResponse, GetTemplatesResponse,
     KeywordEnumValue, KeywordInfo, PubTemplateTitle, SendNewSubscribeMsgArgs, SubscribeNotify,
     TemplateItem,
 };
-pub use mass_message::{
-    Article, DeleteMassMsgArgs, GetSpeedResponse, MassMessage, MassMsgGetArgs, MassMsgGetResponse,
-    MassSendResponse, PreviewResponse, SetSpeedArgs, UploadNewsMsgArgs, UploadNewsMsgResponse,
-};
-pub use autoreply::{
-    AutoReply, AutoReplyContent, AutoReplyInfoResponse, KeywordAutoReplyInfo, KeywordRule,
-    NewsArticle, NewsInfo, ReplyInfo,
+pub use template::{
+    BlockMsgInfo, GetAllTemplatesResponse, GetIndustryResponse, IndustryInfo, MpResponse,
+    QueryBlockTmplMsgArgs, QueryBlockTmplMsgResponse, SetIndustryArgs, SubscribeMiniprogram,
+    TemplateInfo, TemplateSubscribeArgs,
 };
 
 use crate::WechatMp;

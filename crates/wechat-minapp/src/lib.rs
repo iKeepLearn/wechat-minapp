@@ -26,13 +26,13 @@
 
 // 重新导出 core 的内容
 pub use wechat_core::{
-    append_access_token_query,
-    client::ReqwestHttpClient,
-    error::{Error, ErrorCode, Result},
-    utils::{build_request, parse_query, parse_url, MultipartField, RequestBuilder, ResponseExt},
     AccessToken, AppConfig, AuthedRequestSpec, Clock, HttpClient, MemoryTokenStore,
     NonStableTokenProvider, StableTokenProvider, SystemClock, TokenKind, TokenManager, TokenPolicy,
     TokenProvider, TokenSnapshot, TokenStore, WechatCore, WechatCoreBuilder, WechatCoreConfig,
+    append_access_token_query,
+    client::ReqwestHttpClient,
+    error::{Error, ErrorCode, Result},
+    utils::{MultipartField, RequestBuilder, ResponseExt, build_request, parse_query, parse_url},
 };
 
 pub mod constants;

@@ -30,22 +30,21 @@ impl ProgressRecord {
 
     // 从文件加载进度
     pub fn load(progress_file: &str) -> Self {
-        if let Ok(content) = fs::read_to_string(progress_file) {
-            if let Ok(json) = serde_json::from_str::<serde_json::Value>(&content) {
-                if let Some(urls) = json.get("fetched_urls").and_then(|v| v.as_array()) {
-                    let mut fetched = HashSet::new();
-                    for url in urls {
-                        if let Some(s) = url.as_str() {
-                            fetched.insert(s.to_string());
-                        }
-                    }
-                    let total = json.get("total").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
-                    return Self {
-                        fetched_urls: fetched,
-                        total,
-                    };
+        if let Ok(content) = fs::read_to_string(progress_file)
+            && let Ok(json) = serde_json::from_str::<serde_json::Value>(&content)
+            && let Some(urls) = json.get("fetched_urls").and_then(|v| v.as_array())
+        {
+            let mut fetched = HashSet::new();
+            for url in urls {
+                if let Some(s) = url.as_str() {
+                    fetched.insert(s.to_string());
                 }
             }
+            let total = json.get("total").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+            return Self {
+                fetched_urls: fetched,
+                total,
+            };
         }
         Self::new()
     }
@@ -71,5 +70,11 @@ impl ProgressRecord {
     // 标记为已获取
     pub fn mark_fetched(&mut self, url: &str) {
         self.fetched_urls.insert(url.to_string());
+    }
+}
+
+impl Default for ProgressRecord {
+    fn default() -> Self {
+        Self::new()
     }
 }

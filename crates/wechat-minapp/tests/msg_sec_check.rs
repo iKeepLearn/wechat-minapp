@@ -1,7 +1,7 @@
 use dotenvy::dotenv;
 use std::env;
-use wechat_minapp::minapp_security::{Args, MinappSecurity, Scene};
 use wechat_minapp::WechatMinappSDK;
+use wechat_minapp::minapp_security::{Args, MinappSecurity, Scene};
 
 /// 初始化测试客户端
 fn setup_client() -> WechatMinappSDK {

@@ -1,11 +1,11 @@
 use super::User;
 use super::credential::Credential;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::Result;
 use crate::constants;
 use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, instrument};
+use wechat_core::Result;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
 
 /// 微信用户基本信息
 ///

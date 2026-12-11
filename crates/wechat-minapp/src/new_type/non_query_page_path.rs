@@ -1,8 +1,8 @@
 use super::PagePathError;
-use wechat_core::constants;
-use wechat_core::utils::parse_url;
 use std::fmt;
 use std::str::FromStr;
+use wechat_core::constants;
+use wechat_core::utils::parse_url;
 
 /// 页面路径 newtype
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

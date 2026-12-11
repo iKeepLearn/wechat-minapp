@@ -4,11 +4,11 @@
 //! [官方文档 - 群发消息](https://developers.weixin.qq.com/doc/service/api/notify/message)
 
 use crate::constants;
+use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
 use wechat_core::Result;
-use http::Method;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
 
 use crate::WechatMp;
 

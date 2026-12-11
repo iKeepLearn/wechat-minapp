@@ -33,11 +33,11 @@
 //!
 
 use super::Link;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
-use wechat_core::{Result, Error};
 use crate::constants;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
+use wechat_core::{Error, Result};
 
 /// 短链接
 ///

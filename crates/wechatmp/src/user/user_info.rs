@@ -5,11 +5,11 @@
 
 use super::User;
 use crate::constants;
+use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
 use wechat_core::utils::{RequestBuilder, ResponseExt};
 use wechat_core::{Error, Result};
-use http::Method;
 
 /// 获取用户信息请求参数
 #[derive(Debug, Clone)]
@@ -107,14 +107,10 @@ impl BatchUserInfoArgs {
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.user_list.is_empty() {
-            return Err(Error::InvalidParameter(
-                "user_list 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("user_list 不能为空".to_string()));
         }
         if self.user_list.len() > 100 {
-            return Err(Error::InvalidParameter(
-                "user_list 最多100条".to_string(),
-            ));
+            return Err(Error::InvalidParameter("user_list 最多100条".to_string()));
         }
         Ok(())
     }
@@ -194,14 +190,10 @@ impl OpenidListArgs {
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.openid_list.is_empty() {
-            return Err(Error::InvalidParameter(
-                "openid_list 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 不能为空".to_string()));
         }
         if self.openid_list.len() > 20 {
-            return Err(Error::InvalidParameter(
-                "openid_list 最多20个".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 最多20个".to_string()));
         }
         Ok(())
     }
@@ -254,19 +246,13 @@ impl ChangeOpenIdArgs {
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.from_appid.is_empty() {
-            return Err(Error::InvalidParameter(
-                "from_appid 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("from_appid 不能为空".to_string()));
         }
         if self.openid_list.is_empty() {
-            return Err(Error::InvalidParameter(
-                "openid_list 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 不能为空".to_string()));
         }
         if self.openid_list.len() > 100 {
-            return Err(Error::InvalidParameter(
-                "openid_list 最多100个".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 最多100个".to_string()));
         }
         Ok(())
     }

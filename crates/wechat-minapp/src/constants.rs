@@ -92,8 +92,7 @@ pub const MSG_SEC_CHECK_END_POINT: &str = "https://api.weixin.qq.com/wxa/msg_sec
 /// # 官方文档
 ///
 /// [多媒体内容安全识别](https://developers.weixin.qq.com/miniprogram/dev/server/API/sec-center/sec-check/api_mediacheckasync.html)
-pub const MEDIA_CHECK_ASYNC_END_POINT: &str =
-    "https://api.weixin.qq.com/wxa/media_check_async";
+pub const MEDIA_CHECK_ASYNC_END_POINT: &str = "https://api.weixin.qq.com/wxa/media_check_async";
 
 /// 获取用户安全等级 API 端点
 ///
@@ -102,8 +101,7 @@ pub const MEDIA_CHECK_ASYNC_END_POINT: &str =
 /// # 官方文档
 ///
 /// [获取用户安全等级](https://developers.weixin.qq.com/miniprogram/dev/server/API/sec-center/safety-control-capability/api_getuserriskrank.html)
-pub const GET_USER_RISK_RANK_END_POINT: &str =
-    "https://api.weixin.qq.com/wxa/getuserriskrank";
+pub const GET_USER_RISK_RANK_END_POINT: &str = "https://api.weixin.qq.com/wxa/getuserriskrank";
 
 /// HTTP 客户端的 User-Agent 字符串
 pub const HTTP_CLIENT_USER_AGENT: &str =

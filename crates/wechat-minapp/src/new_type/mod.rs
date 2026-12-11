@@ -4,11 +4,11 @@ mod non_query_page_path;
 mod page_path;
 mod scene;
 
-use wechat_core::Error;
 pub use non_query_page_path::NonQueryPagePath;
 pub use page_path::PagePath;
 pub use scene::{SceneString, ValidationSceneError};
 use std::fmt;
+use wechat_core::Error;
 
 /// 页面路径验证错误类型
 #[derive(Debug, Clone, PartialEq)]

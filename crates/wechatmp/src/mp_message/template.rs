@@ -5,11 +5,11 @@
 
 use super::TemplateMessage;
 use crate::constants;
+use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
-use wechat_core::utils::{RequestBuilder, ResponseExt};
 use wechat_core::Result;
-use http::Method;
+use wechat_core::utils::{RequestBuilder, ResponseExt};
 
 // ========================================
 // 获取行业信息

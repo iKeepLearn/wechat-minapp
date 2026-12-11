@@ -5,11 +5,11 @@
 
 use super::User;
 use crate::constants;
+use http::Method;
 use serde::{Deserialize, Serialize};
 use tracing::debug;
 use wechat_core::utils::{RequestBuilder, ResponseExt};
 use wechat_core::{Error, Result};
-use http::Method;
 
 /// 标签信息
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -49,9 +49,7 @@ impl TagCreateArgs {
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.name.is_empty() {
-            return Err(Error::InvalidParameter(
-                "标签名不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("标签名不能为空".to_string()));
         }
         if self.name.chars().count() > 30 {
             return Err(Error::InvalidParameter(
@@ -88,9 +86,7 @@ impl TagUpdateArgs {
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.name.is_empty() {
-            return Err(Error::InvalidParameter(
-                "标签名不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("标签名不能为空".to_string()));
         }
         if self.name.chars().count() > 30 {
             return Err(Error::InvalidParameter(
@@ -162,23 +158,16 @@ pub struct BatchTagArgs {
 
 impl BatchTagArgs {
     pub fn new(tagid: i32, openid_list: Vec<String>) -> Self {
-        Self {
-            openid_list,
-            tagid,
-        }
+        Self { openid_list, tagid }
     }
 
     /// 验证参数
     pub fn validate(&self) -> Result<()> {
         if self.openid_list.is_empty() {
-            return Err(Error::InvalidParameter(
-                "openid_list 不能为空".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 不能为空".to_string()));
         }
         if self.openid_list.len() > 50 {
-            return Err(Error::InvalidParameter(
-                "openid_list 最多50个".to_string(),
-            ));
+            return Err(Error::InvalidParameter("openid_list 最多50个".to_string()));
         }
         Ok(())
     }

@@ -551,6 +551,7 @@ mod tests {
         use std::pin::Pin;
         use std::task::{Context, Poll, Waker};
 
+        #[allow(clippy::type_complexity)]
         let mut pinned: Vec<(Pin<Box<F>>, Option<F::Output>)> =
             futs.into_iter().map(|f| (Box::pin(f), None)).collect();
         let waker = Waker::noop();
