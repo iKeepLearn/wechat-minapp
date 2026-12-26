@@ -1,253 +1,387 @@
 # wechat-minapp
 
-微信小程序服务端API SDK
+微信小程序服务端 API SDK
 
 [![WeChat](https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&logo=wechat&logoColor=white)](https://github.com/ikeeplearn/wechat-minapp)
 
 ## 功能
 
-- 获取访问令牌
-- 用户登录凭证校验
-- 解析用户信息
-- 获取用户手机号
-- 生成小程序码
-- 内容安全检测（文本 + 多媒体图片/音频）
-- 用户安全等级评估
-- 生成小程序链接
-- 发送小程序模板消息
+- **访问令牌**：普通版与稳定版 `access_token` 获取、缓存与自动刷新
+- **小程序登录**：登录凭证校验（`code2Session`）、登录态检验与重置
+- **用户信息**：获取手机号、检查加密信息、支付后获取 UnionID、获取插件用户 openpid、获取用户 encryptKey
+- **小程序码与小程序链接**：小程序码、不限制的小程序码、小程序二维码、ShortLink、URL Scheme、NFC Scheme、URL Link
+- **内容安全**：文本内容安全检测、多媒体内容安全识别、用户安全等级评估
+- **消息相关**：发送订阅消息、订阅消息模板管理、动态消息、服务卡片
+- **参数校验**：使用 newtype 与 Builder 对页面路径、query、场景值等参数进行校验
 
 ## 快速开始
 
+```toml
+[dependencies]
+wechat-minapp = "4.2"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
 ```rust
-use wechat_minapp::WechatMinapp;
 use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // 初始化客户端
     let client = WechatMinapp::new("your_app_id", "your_app_secret");
-    
+
     // 获取 access_token
     let token = client.token().await?;
     println!("Access Token: {}", token);
-    
+
     // 用户登录
     let user = User::new(client);
-    let credential = user.login("code").await?;
+    let credential = user.login("wx_login_code").await?;
     println!("OpenID: {}", credential.open_id());
-    
-    Ok(())
-}
-```
-
-### 获取 access token
-
-```rust
-use  wechat_minapp::{WechatMinapp, 
-NormalToken, MemoryTokenStorage, ReqwestHttpClient};
-
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let app_id = "your app id";
-    let app_secret = "your app secret";
-    let http_client = Arc::new(ReqwestHttpClient::new());
-    let token_type = Arc::new(NormalToken::new(
-        &app_id,
-        &secret,
-        http_client.clone(),
-    ));
-    let token_storage = Arc::new(MemoryTokenStorage::new(token_type));
-    let client =  WechatMinapp::custom(http_client, token_storage)
-
-    let access_token = client.token().await?;
 
     Ok(())
 }
 ```
 
-### 获取 stable access token
+## 小程序登录
 
 ```rust
+use wechat_minapp::user::User;
 use wechat_minapp::WechatMinapp;
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let app_id = "your app id";
-    let app_secret = "your app secret";
+async fn login_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
 
-    let client = WechatMinapp::new(app_id, app_secret);
-    let access_token = client.token().await?;
+    let credential = user.login("wx_login_code").await?;
+    println!("openid: {}", credential.open_id());
+    println!("unionid: {:?}", credential.union_id());
+
+    // 检查登录态
+    user.check_session_key(credential.session_key(), credential.open_id())
+        .await?;
+
+    // 重置登录态
+    let new_credential = user
+        .reset_session_key(credential.session_key(), credential.open_id())
+        .await?;
+    println!("new openid: {}", new_credential.open_id());
 
     Ok(())
 }
 ```
+
+## 用户信息
+
+### 解析加密用户信息
+
+```rust
+use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
+
+async fn decrypt_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+    let credential = user.login("wx_login_code").await?;
+
+    let info = credential.decrypt("encrypted_data", "iv")?;
+    println!("昵称: {}", info.nickname());
+    println!("地区: {}-{}-{}", info.country(), info.province(), info.city());
+    println!("头像: {}", info.avatar());
+
+    Ok(())
+}
+```
+
+### 获取手机号
+
+```rust
+use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
+
+async fn phone_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+
+    // 第二个参数为可选 openid
+    let contact = user.get_contact("phone_code", None).await?;
+    println!("手机号: {}", contact.phone_number());
+    println!("纯手机号: {}", contact.pure_phone_number());
+
+    Ok(())
+}
+```
+
+### 检查加密信息
+
+```rust
+use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
+
+async fn check_encrypted_data_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+
+    let result = user.check_encrypted_data("encrypted_msg_hash").await?;
+    println!("是否合法: {}", result.valid());
+
+    Ok(())
+}
+```
+
+### 支付后获取 UnionID
+
+```rust
+use wechat_minapp::user::{GetPaidUnionidArgs, User};
+use wechat_minapp::WechatMinapp;
+
+async fn paid_unionid_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+
+    // transaction_id 与 mch_id + out_trade_no 二选一
+    let args = GetPaidUnionidArgs::builder()
+        .openid("user_openid")
+        .transaction_id("wx_transaction_id")
+        .build()?;
+    let result = user.get_paid_unionid(args).await?;
+    println!("unionid: {:?}", result.unionid());
+
+    Ok(())
+}
+```
+
+### 获取插件用户 openpid
+
+```rust
+use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
+
+async fn plugin_openpid_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+
+    let result = user.get_plugin_open_pid("plugin_login_code").await?;
+    println!("openpid: {}", result.openpid());
+
+    Ok(())
+}
+```
+
+### 获取用户 encryptKey
+
+```rust
+use wechat_minapp::user::User;
+use wechat_minapp::WechatMinapp;
+
+async fn encrypt_key_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let user = User::new(client);
+    let credential = user.login("wx_login_code").await?;
+
+    let result = user
+        .get_user_encrypt_key(credential.session_key(), credential.open_id())
+        .await?;
+    for key in &result.key_info_list {
+        println!("version: {}, iv: {}", key.version, key.iv);
+    }
+
+    Ok(())
+}
+```
+
+## 小程序码与小程序链接
 
 ### 生成小程序码
 
 ```rust
-use wechat_minapp::WechatMinapp;
 use wechat_minapp::qr::{Qr, QrCodeArgs};
+use wechat_minapp::WechatMinapp;
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
+async fn qr_code_example() -> Result<(), Box<dyn std::error::Error>> {
     let client = WechatMinapp::new("your_app_id", "your_app_secret");
     let qr = Qr::new(client);
-    
+
     let args = QrCodeArgs::builder()
         .path("pages/index/index")
         .width(300)
         .build()?;
-    
     let qr_code = qr.qr_code(args).await?;
     let buffer = qr_code.buffer();
-    
+
+    std::fs::write("qrcode.png", buffer)?;
     Ok(())
 }
 ```
 
-
-### 登录
-
-```rust
-use wechat_minapp::WechatMinapp;
-use wechat_minapp::user::{User, Contact};
-use serde::Deserialize;
-
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-
-#[derive(Deserialize, Default)]
-#[serde(default)]
-pub struct Logger {
-   pub code: String,
-}
-
-pub async fn login(
-    state: web::Data<AppState>,
-    logger: web::Json<Logger>,
-) -> Result<impl Responder, Error> {
-    let user = User::new(state.client);
-    let credential = user.login(&logger.code).await?;
-
-    Ok(())
-}
-```
-
-### 解码用户信息
+### 生成不限制的小程序码
 
 ```rust
+use wechat_minapp::qr::{Qr, UnlimitedQrCodeArgs};
 use wechat_minapp::WechatMinapp;
-use wechat_minapp::user::{User, Contact};
-use serde::Deserialize;
 
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
+async fn unlimited_qr_code_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let qr = Qr::new(client);
 
-#[derive(Deserialize, Default)]
-pub struct EncryptedPayload {
-   pub code: String,
-   pub encrypted_data: String,
-   pub iv: String,
-}
-
-pub async fn user_info(
-    state: web::Data<AppState>,
-    payload: web::Json<EncryptedPayload>,
-) -> Result<impl Responder, Error> {
-    let client = state.wechat_minapp.client();
-    let user = User::new(client);
-    let credential = user.login(&payload.code).await?;
-    let user_info = credential.decrypt(&payload.encrypted_data, &payload.iv)?;
-
-    Ok(web::Json(user_info))
-}
-
-```
-
-### 获取用户手机号
-
-```rust
-use wechat_minapp::WechatMinapp;
-use wechat_minapp::user::User;
-use serde::Deserialize;
-
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-
-#[derive(Deserialize, Default)]
-pub struct PhonePayload {
-   pub code: String,
-   pub openid: Option<String>,
-}
-
-pub async fn get_phone_num(
-    state: web::Data<AppState>,
-    payload: web::Json<PhonePayload>,
-) -> Result<impl Responder, Error> {
-     let user = User::new(state.client);
-     let phone = user.get_contact(&payload.code,&payload.openid).await?;
-
-    Ok(web::Json(phone))
-}
-
-```
-
-### 生成小程序码
-
-```rust
-use wechat_minapp::WechatMinapp;
-use wechat_minapp::qr::{QrCodeArgs,Qr, MinappEnvVersion};
-use serde::Deserialize;
-
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-
-
-pub async fn get_user_qr(
-    user: AuthenticatedUser,
-    state: web::Data<AppState>,
-) -> Result<impl Responder, Error> {
-
-    let page:&str = "/index";
-    let qr_args = QrCodeArgs::builder().path(&page).build()?;
-    let qr = Qr::new(state.client);
-    let buffer = qr.qr_code(qr_args).await?;
-
-    Ok(buffer)
-}
-
-```
-
-
-### 检查文本内容安全
-
-```rust
-use wechat_minapp::minapp_security::{Args, Scene,MinappSecurity};
-use wechat_minapp::WechatMinapp;
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-use serde::{Deserialize,Serialize};
-
-#[derive(Deserialize,Serialize)]
-pub struct ContentCheck {
-   pub content: String,
-   pub scene: Scene,
-}
-
-pub async fn check_content(
-    user: AuthenticatedUser,
-    state: web::Data<AppState>,
-    data: web::Json<ContentCheck>
-) -> Result<impl Responder, Error> {
-
-let args = Args::builder()
-        .content(&data.content)
-        .scene(data.scene)
-        .openid(user.openid)
+    let args = UnlimitedQrCodeArgs::builder()
+        .page("pages/index/index")
+        .scene("id=123")
+        .width(300)
         .build()?;
-    let security = MinappSecurity::new(state.client);
+    let qr_code = qr.unlimited_qr_code(args).await?;
+
+    Ok(())
+}
+```
+
+### 生成小程序二维码
+
+```rust
+use wechat_minapp::qr::{CreateQrCodeArgs, Qr};
+use wechat_minapp::WechatMinapp;
+
+async fn create_qr_code_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let qr = Qr::new(client);
+
+    let args = CreateQrCodeArgs::builder()
+        .path("pages/index/index")
+        .width(280)
+        .build()?;
+    let qr_code = qr.create_qr_code(args).await?;
+
+    Ok(())
+}
+```
+
+### 生成 ShortLink
+
+```rust
+use wechat_minapp::link::{Link, ShortLinkArgs};
+use wechat_minapp::WechatMinapp;
+
+async fn short_link_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let link = Link::new(client);
+
+    let args = ShortLinkArgs::builder()
+        .path("https://example.com/pages/item?id=123")
+        .page_title("商品详情")
+        .with_permanent()
+        .build()?;
+    let short_link = link.short_link(args).await?;
+    println!("short link: {}", short_link.link());
+
+    Ok(())
+}
+```
+
+### 生成与查询 URL Scheme
+
+```rust
+use wechat_minapp::link::{ExpireType, GenerateSchemeArgs, Link, QuerySchemeArgs, QueryType};
+use wechat_minapp::qr::MinappEnvVersion;
+use wechat_minapp::WechatMinapp;
+
+async fn scheme_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let link = Link::new(client);
+
+    let args = GenerateSchemeArgs::builder()
+        .path("pages/index/index")
+        .query("id=123")
+        .env_version(MinappEnvVersion::Release)
+        .expire_type(ExpireType::ExpireInterval)
+        .expire_interval(7)
+        .build()?;
+    let result = link.generate_scheme(args).await?;
+    println!("openlink: {}", result.openlink());
+
+    let args = QuerySchemeArgs::builder()
+        .scheme(result.openlink())
+        .query_type(QueryType::Info)
+        .build()?;
+    let info = link.query_scheme(args).await?;
+    println!("scheme info: {:?}", info.scheme_info);
+
+    Ok(())
+}
+```
+
+### 生成 NFC Scheme
+
+```rust
+use wechat_minapp::link::{GenerateNfcSchemeArgs, Link};
+use wechat_minapp::WechatMinapp;
+
+async fn nfc_scheme_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let link = Link::new(client);
+
+    let args = GenerateNfcSchemeArgs::builder()
+        .path("pages/index/index")
+        .query("id=123")
+        .model_id("your_model_id")
+        .build()?;
+    let result = link.generate_nfc_scheme(args).await?;
+    println!("openlink: {}", result.openlink());
+
+    Ok(())
+}
+```
+
+### 生成与查询加密 URL Link
+
+```rust
+use wechat_minapp::link::{ExpireType, GenerateUrlLinkArgs, Link, QueryUrlLinkArgs, QueryType};
+use wechat_minapp::WechatMinapp;
+
+async fn url_link_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let link = Link::new(client);
+
+    let args = GenerateUrlLinkArgs::builder()
+        .path("pages/index/index")
+        .query("id=123")
+        .expire_type(ExpireType::ExpireInterval)
+        .expire_interval(7)
+        .build()?;
+    let result = link.generate_url_link(args).await?;
+    println!("url link: {}", result.url_link());
+
+    let args = QueryUrlLinkArgs::builder()
+        .url_link(result.url_link())
+        .query_type(QueryType::Info)
+        .build()?;
+    let info = link.query_url_link(args).await?;
+    println!("url link info: {:?}", info.url_link_info);
+
+    Ok(())
+}
+```
+
+## 内容安全
+
+### 文本内容安全检测
+
+```rust
+use wechat_minapp::minapp_security::{Args, MinappSecurity, Scene};
+use wechat_minapp::WechatMinapp;
+
+async fn msg_sec_check_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let security = MinappSecurity::new(client);
+
+    let args = Args::builder()
+        .content("需要检测的文本内容")
+        .scene(Scene::Comment)
+        .openid("user_openid")
+        .build()?;
     let result = security.msg_sec_check(&args).await?;
-    
+
     if result.is_pass() {
         println!("内容安全，可以发布");
     } else if result.needs_review() {
@@ -255,130 +389,172 @@ let args = Args::builder()
     } else {
         println!("内容有风险，建议修改");
     }
-    
-    Ok(web::Json(result))
-}
 
+    Ok(())
+}
 ```
 
-### 检查多媒体内容安全（图片/音频异步检测）
+### 多媒体内容安全识别（异步）
 
 ```rust
-use wechat_minapp::minapp_security::{MediaSecCheckArgs, MediaCheckType, Scene, MinappSecurity};
+use wechat_minapp::minapp_security::{MediaCheckType, MediaSecCheckArgs, MinappSecurity, Scene};
 use wechat_minapp::WechatMinapp;
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize, Serialize)]
-pub struct MediaCheckReq {
-    pub media_url: String,
-    pub media_type: MediaCheckType,
-    pub scene: Scene,
-}
+async fn media_check_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let security = MinappSecurity::new(client);
 
-pub async fn check_media(
-    user: AuthenticatedUser,
-    state: web::Data<AppState>,
-    data: web::Json<MediaCheckReq>
-) -> Result<impl Responder, Error> {
     let args = MediaSecCheckArgs::builder()
-        .media_url(&data.media_url)
-        .media_type(data.media_type)
-        .scene(data.scene)
-        .openid(&user.openid)
+        .media_url("https://example.com/image.jpg")
+        .media_type(MediaCheckType::Image)
+        .scene(Scene::Profile)
+        .openid("user_openid")
         .build()?;
-
-    let security = MinappSecurity::new(state.client);
     let result = security.media_check_async(&args).await?;
+    println!("trace_id: {:?}", result.trace_id);
 
-    // 异步检测，保存 trace_id 用于匹配后续推送结果
-    Ok(web::Json(serde_json::json!({
-        "trace_id": result.trace_id
-    })))
+    Ok(())
 }
-
 ```
 
 ### 获取用户安全等级
 
 ```rust
-use wechat_minapp::minapp_security::{UserRiskRankArgs, RiskScene, MinappSecurity};
+use wechat_minapp::minapp_security::{MinappSecurity, RiskScene, UserRiskRankArgs};
 use wechat_minapp::WechatMinapp;
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize, Serialize)]
-pub struct RiskRankReq {
-    pub openid: String,
-    pub scene: RiskScene,
-}
+async fn user_risk_rank_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let security = MinappSecurity::new(client);
 
-pub async fn get_risk_rank(
-    state: web::Data<AppState>,
-    data: web::Json<RiskRankReq>,
-    client_ip: String,
-) -> Result<impl Responder, Error> {
     let args = UserRiskRankArgs::builder()
-        .openid(&data.openid)
-        .scene(data.scene)
-        .client_ip(&client_ip)
+        .openid("user_openid")
+        .scene(RiskScene::Register)
+        .client_ip("192.168.1.1")
         .build()?;
-
-    let security = MinappSecurity::new(state.client);
     let result = security.get_user_risk_rank(&args).await?;
+    println!("风险等级: {:?}", result.risk_rank);
 
-    if result.is_high_risk() {
-        println!("高风险用户，需加强验证");
-    }
-
-    Ok(web::Json(result))
+    Ok(())
 }
-
 ```
 
+## 消息相关
 
-### 生成电商短链接
+### 发送订阅消息
 
 ```rust
-use wechat_minapp::link::{Link, ShortLinkArgs};
+use serde_json::json;
+use wechat_minapp::template_message::{SendMessageArgs, TemplateMessage};
 use wechat_minapp::WechatMinapp;
-use crate::{Error, state::AppState};
-use actix_web::{Responder, web};
-use serde::{Deserialize,Serialize};
 
-#[derive(Deserialize,Serialize)]
-pub struct ShortLinkDto {
-   pub page_url: String,
-   pub page_title: Option<String>,
-   pub is_permanent:Option<bool>
+async fn send_message_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let template = TemplateMessage::new(client);
+
+    let args = SendMessageArgs::builder()
+        .touser("user_openid")
+        .template_id("template_id")
+        .page("pages/index/index")
+        .data(json!({
+            "thing1": {"value": "订单支付成功"},
+            "amount2": {"value": "¥99.00"}
+        }))
+        .miniprogram_state("formal")
+        .lang("zh_CN")
+        .build()?;
+    let result = template.send_message(args).await?;
+    println!("msgid: {:?}", result.msgid);
+
+    Ok(())
 }
+```
 
-pub async fn get_user_qr(
-    state: web::Data<AppState>,
-    date:web::Json<ShortLinkDto>
-) -> Result<impl Responder, Error> {
+### 订阅消息模板管理
 
-    let mut args = ShortLinkArgs::builder().path(date.page_url);
-    
-    if let Some(page_title)=data.page_title{
-      args = args.page_title(page_title);
-    }
-    
-    if let Some(is_permanent)=data.is_permanent{
-      args = args.with_permanent(is_permanent);
-    }
-   
-    
-    let args = args.build()?;
+支持：`get_category()`、`get_pub_template_titles()`、`get_pub_template_keywords()`、`add_template()`、`get_templates()`、`delete_template()`。
 
-    let link = Link::new(state.client);
-    let result = lik.short_link(args).await?;
-    
-    Ok(web::Json(result))
+```rust
+use wechat_minapp::template_message::{AddTemplateArgs, GetPubTemplateTitlesArgs, TemplateMessage};
+use wechat_minapp::WechatMinapp;
+
+async fn template_management_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let template = TemplateMessage::new(client);
+
+    let categories = template.get_category().await?;
+    let args = GetPubTemplateTitlesArgs::builder()
+        .ids("1,2")
+        .start(0)
+        .limit(10)
+        .build()?;
+    let titles = template.get_pub_template_titles(args).await?;
+    println!("categories: {}, titles: {}", categories.data.len(), titles.count);
+
+    let args = AddTemplateArgs::builder()
+        .tid("template_title_id")
+        .kid_list([1, 2])
+        .scene_desc("订单通知")
+        .build()?;
+    let selected = template.add_template(args).await?;
+    println!("pri_tmpl_id: {}", selected.pri_tmpl_id());
+
+    template.delete_template(selected.pri_tmpl_id()).await?;
+
+    Ok(())
 }
+```
 
+### 动态消息
+
+支持：`create_activity_id()`、`set_updatable_msg()`、`set_chat_tool_msg()`。
+
+```rust
+use wechat_minapp::template_message::{CreateActivityIdArgs, SetUpdatableMsgArgs, TargetState, TemplateMessage};
+use wechat_minapp::WechatMinapp;
+
+async fn updatable_message_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let template = TemplateMessage::new(client);
+
+    let args = CreateActivityIdArgs::builder()
+        .openid("user_openid")
+        .build()?;
+    let activity = template.create_activity_id(args).await?;
+
+    let args = SetUpdatableMsgArgs::builder()
+        .activity_id(activity.activity_id.clone())
+        .target_state(TargetState::Started)
+        .parameter("member_count", "1")
+        .build()?;
+    template.set_updatable_msg(args).await?;
+
+    Ok(())
+}
+```
+
+### 服务卡片
+
+支持：`set_user_notify()`、`set_user_notify_ext()`、`get_user_notify()`。
+
+```rust
+use wechat_minapp::template_message::{SetUserNotifyArgs, TemplateMessage};
+use wechat_minapp::WechatMinapp;
+
+async fn service_card_example() -> Result<(), Box<dyn std::error::Error>> {
+    let client = WechatMinapp::new("your_app_id", "your_app_secret");
+    let template = TemplateMessage::new(client);
+
+    let args = SetUserNotifyArgs::builder()
+        .openid("user_openid")
+        .notify_type(1)
+        .notify_code("notify_code")
+        .content_json(r#"{"key":"value"}"#)
+        .build()?;
+    template.set_user_notify(args).await?;
+
+    Ok(())
+}
 ```
 
 ## 相关 Crates

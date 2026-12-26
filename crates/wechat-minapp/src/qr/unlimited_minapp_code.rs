@@ -352,6 +352,7 @@ impl Qr {
     ///     // 构建小程序码参数
     ///     let args = UnlimitedQrCodeArgs::builder()
     ///         .page("pages/index/index")
+    ///         .scene("a=1")
     ///         .width(300)
     ///         .env_version(MinappEnvVersion::Release)
     ///         .build()?;
