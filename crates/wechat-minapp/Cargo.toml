@@ -1,6 +1,6 @@
 [package]
 name = "wechat-minapp"
-version = "4.1.1"
+version = "4.2.0"
 edition = "2024"
 authors = ["cc <i@artista.cc>"]
 description = "微信小程序服务端API SDK"

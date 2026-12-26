@@ -42,7 +42,9 @@ impl Credential {
     ///     let user = User::new(client);
     ///     let code = "0816abc123def456";
     ///     let credential = user.login(code).await?;
-    ///     let info = credential.decrypt(&encrypted_data, &iv)?;
+    ///     let encrypted_data = "encrypted_data";
+    ///     let iv = "iv";
+    ///     let info = credential.decrypt(encrypted_data, iv)?;
     ///     println!("昵称: {}", info.nickname());
     ///     println!("性别: {}", info.gender());
     ///     println!("地区: {}-{}-{}", info.country(), info.province(), info.city());
@@ -87,6 +89,7 @@ impl User {
         let signature = hmac_sha256(b"", session_key)?;
 
         let query = serde_json::json!({
+            "access_token": self.client.token().await?,
             "openid": open_id.to_string(),
             "signature":signature,
             "sig_method": "hmac_sha256".to_string()
@@ -102,7 +105,8 @@ impl User {
         let response = client.execute(request).await?;
 
         debug!("response: {:#?}", response);
-        response.to_json::<()>()
+        response.to_json::<serde_json::Value>()?;
+        Ok(())
     }
 
     /// 重置用户的 session_key

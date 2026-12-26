@@ -1,9 +1,13 @@
 //! 用于传参验证
 //!
+mod link_path;
+mod link_query;
 mod non_query_page_path;
 mod page_path;
 mod scene;
 
+pub use link_path::LinkPath;
+pub use link_query::{LinkQuery, LinkQueryError};
 pub use non_query_page_path::NonQueryPagePath;
 pub use page_path::PagePath;
 pub use scene::{SceneString, ValidationSceneError};

@@ -25,6 +25,21 @@
 //! - [`QR_CODE_ENDPOINT`] - 生成小程序二维码
 //! - [`MSG_SEC_CHECK_END_POINT`] - 内容安全检测
 //!
+//! ## 消息与模板管理
+//!
+//! - [`USER_NEW_TMPL_GET_CATEGORY_END_POINT`] - 获取模板类目
+//! - [`USER_NEW_TMPL_GET_PUB_TEMPLATE_TITLES_END_POINT`] - 获取类目下的公共模板
+//! - [`USER_NEW_TMPL_GET_PUB_TEMPLATE_KEYWORDS_END_POINT`] - 获取模板中的关键词
+//! - [`USER_NEW_TMPL_ADD_TEMPLATE_END_POINT`] - 选用模板
+//! - [`USER_NEW_TMPL_GET_TEMPLATE_END_POINT`] - 获取已有模板列表
+//! - [`USER_NEW_TMPL_DEL_TEMPLATE_END_POINT`] - 删除模板
+//! - [`CREATE_ACTIVITY_ID_END_POINT`] - 创建 activity_id
+//! - [`SET_UPDATABLE_MSG_END_POINT`] - 修改动态消息
+//! - [`SET_CHAT_TOOL_MSG_END_POINT`] - 修改小程序聊天工具的动态卡片消息
+//! - [`SET_USER_NOTIFY_END_POINT`] - 激活与更新服务卡片
+//! - [`SET_USER_NOTIFY_EXT_END_POINT`] - 更新服务卡片扩展信息
+//! - [`GET_USER_NOTIFY_END_POINT`] - 查询服务卡片状态
+//!
 //! # 版本信息
 //!
 //! 这些端点对应微信小程序最新的 API 版本，会随着微信官方 API 的更新而维护。
@@ -104,8 +119,11 @@ pub const MEDIA_CHECK_ASYNC_END_POINT: &str = "https://api.weixin.qq.com/wxa/med
 pub const GET_USER_RISK_RANK_END_POINT: &str = "https://api.weixin.qq.com/wxa/getuserriskrank";
 
 /// HTTP 客户端的 User-Agent 字符串
-pub const HTTP_CLIENT_USER_AGENT: &str =
-    "wechat-minapp/3.4.1 (A rust sdk for wechat miniprogram server api)";
+pub const HTTP_CLIENT_USER_AGENT: &str = concat!(
+    "wechat-minapp/",
+    env!("CARGO_PKG_VERSION"),
+    " (A rust sdk for wechat miniprogram server api)"
+);
 
 /// 获取 ShortLink 的 API 端点
 ///
@@ -132,10 +150,80 @@ pub const END_POINT_BASE_URL: &str = "https://api.weixin.qq.com";
 pub const TEMPLATE_MESSAGE_SEND_END_POINT: &str =
     "https://api.weixin.qq.com/cgi-bin/message/subscribe/send";
 
-/// 发送服务号模板消息的 API 端点
-///
-/// # 官方文档
-///
-/// [发送服务号模板消息](https://developers.weixin.qq.com/doc/service/api/notify/template/api_sendtemplatemessage.html)
-pub const MP_MESSAGE_SEND_END_POINT: &str =
-    "https://api.weixin.qq.com/cgi-bin/message/template/send";
+/// 检查加密信息是否由微信生成的 API 端点 (checkEncryptedData)
+pub const CHECK_ENCRYPTED_DATA_END_POINT: &str =
+    "https://api.weixin.qq.com/wxa/business/checkencryptedmsg";
+
+/// 支付后获取 Unionid 的 API 端点 (getPaidUnionid)
+pub const GET_PAID_UNIONID_END_POINT: &str = "https://api.weixin.qq.com/wxa/getpaidunionid";
+
+/// 获取插件用户 openpid 的 API 端点 (getPluginOpenPId)
+pub const GET_PLUGIN_OPEN_PID_END_POINT: &str = "https://api.weixin.qq.com/wxa/getpluginopenpid";
+
+/// 获取用户 encryptKey 的 API 端点 (getUserEncryptKey)
+pub const GET_USER_ENCRYPT_KEY_END_POINT: &str =
+    "https://api.weixin.qq.com/wxa/business/getuserencryptkey";
+
+/// 获取小程序二维码的 API 端点 (createQRCode)
+pub const CREATE_QR_CODE_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode";
+
+/// 查询 scheme 码的 API 端点 (queryScheme)
+pub const QUERY_SCHEME_END_POINT: &str = "https://api.weixin.qq.com/wxa/queryscheme";
+
+/// 获取加密 scheme 码的 API 端点 (generateScheme)
+pub const GENERATE_SCHEME_END_POINT: &str = "https://api.weixin.qq.com/wxa/generatescheme";
+
+/// 获取 NFC 的小程序 scheme 的 API 端点 (generateNFCScheme)
+pub const GENERATE_NFC_SCHEME_END_POINT: &str = "https://api.weixin.qq.com/wxa/generatenfcscheme";
+
+/// 获取加密 URLLink 的 API 端点 (generateUrlLink)
+pub const GENERATE_URL_LINK_END_POINT: &str = "https://api.weixin.qq.com/wxa/generate_urllink";
+
+/// 查询加密 URLLink 的 API 端点 (queryUrlLink)
+pub const QUERY_URL_LINK_END_POINT: &str = "https://api.weixin.qq.com/wxa/query_urllink";
+
+/// 创建 activity_id 的 API 端点 (createActivityId)
+pub const CREATE_ACTIVITY_ID_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/message/wxopen/activityid/create";
+
+/// 修改动态消息的 API 端点 (setUpdatableMsg)
+pub const SET_UPDATABLE_MSG_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/message/wxopen/updatablemsg/send";
+
+/// 修改小程序聊天工具的动态卡片消息的 API 端点 (setChatToolMsg)
+pub const SET_CHAT_TOOL_MSG_END_POINT: &str =
+    "https://api.weixin.qq.com/cgi-bin/message/wxopen/chattoolmsg/send";
+
+/// 激活与更新服务卡片的 API 端点 (setUserNotify)
+pub const SET_USER_NOTIFY_END_POINT: &str = "https://api.weixin.qq.com/wxa/set_user_notify";
+
+/// 更新服务卡片扩展信息的 API 端点 (setUserNotifyExt)
+pub const SET_USER_NOTIFY_EXT_END_POINT: &str = "https://api.weixin.qq.com/wxa/set_user_notifyext";
+
+/// 查询服务卡片状态的 API 端点 (getUserNotify)
+pub const GET_USER_NOTIFY_END_POINT: &str = "https://api.weixin.qq.com/wxa/get_user_notify";
+
+/// 获取类目的 API 端点 (getCategory)
+pub const USER_NEW_TMPL_GET_CATEGORY_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/getcategory";
+
+/// 获取类目下的公共模板的 API 端点 (getPubNewTemplatetitles)
+pub const USER_NEW_TMPL_GET_PUB_TEMPLATE_TITLES_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/getpubtemplatetitles";
+
+/// 获取模板中的关键词的 API 端点 (getpubnewtemplatekeywords)
+pub const USER_NEW_TMPL_GET_PUB_TEMPLATE_KEYWORDS_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/getpubtemplatekeywords";
+
+/// 选用模板的 API 端点 (addwxanewtemplate)
+pub const USER_NEW_TMPL_ADD_TEMPLATE_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/addtemplate";
+
+/// 获取已有模板列表的 API 端点 (getwxapubnewtemplate)
+pub const USER_NEW_TMPL_GET_TEMPLATE_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/gettemplate";
+
+/// 删除模板的 API 端点 (delwxanewtemplate)
+pub const USER_NEW_TMPL_DEL_TEMPLATE_END_POINT: &str =
+    "https://api.weixin.qq.com/wxaapi/newtmpl/deltemplate";

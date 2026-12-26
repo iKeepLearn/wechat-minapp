@@ -33,7 +33,9 @@
 //!     let user = User::new(client);
 //!     let code = "0816abc123def456";
 //!     let credential = user.login(code).await?;
-//!     let info = credential.decrypt(&encrypted_data, &iv)?;
+//!     let encrypted_data = "encrypted_data";
+//!     let iv = "iv";
+//!     let info = credential.decrypt(encrypted_data, iv)?;
 //!     println!("昵称: {}", info.nickname());
 //!     println!("性别: {}", info.gender());
 //!     println!("地区: {}-{}-{}", info.country(), info.province(), info.city());
@@ -56,7 +58,6 @@
 //!     let user = User::new(client);
 //!     let code = "0816abc123def456";
 //!     let contact = user.get_contact(code, None).await?;
-//!     let info = credential.decrypt(&encrypted_data, &iv)?;
 //!     println!("用户手机号: {}", contact.phone_number());
 //!     
 //!     Ok(())
@@ -64,8 +65,17 @@
 //! ```
 //!
 mod credential;
+mod encrypted_data;
+mod paid_unionid;
+mod plugin;
 mod user_info;
 use crate::WechatMinapp;
+
+pub use credential::Credential;
+pub use encrypted_data::{CheckEncryptedDataResponse, EncryptKeyInfo, GetUserEncryptKeyResponse};
+pub use paid_unionid::{GetPaidUnionidArgs, GetPaidUnionidResponse};
+pub use plugin::GetPluginOpenPIdResponse;
+pub use user_info::{Contact, UserInfo};
 
 pub struct User {
     pub client: WechatMinapp,

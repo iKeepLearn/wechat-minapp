@@ -220,3 +220,9 @@ impl From<crate::new_type::ValidationSceneError> for Error {
         Error::InvalidParameter(value.to_string())
     }
 }
+
+impl From<crate::new_type::LinkQueryError> for Error {
+    fn from(value: crate::new_type::LinkQueryError) -> Self {
+        Error::InvalidParameter(value.to_string())
+    }
+}

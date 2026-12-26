@@ -27,7 +27,9 @@
 //!
 //! ```no_run
 //! use wechat_minapp::WechatMinapp;
-//! use wechat_minapp::minapp_security::{MinappSecurity, MediaSecCheckArgs, MediaCheckType};
+//! use wechat_minapp::minapp_security::{
+//!     MediaCheckType, MediaSecCheckArgs, MinappSecurity, Scene,
+//! };
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {

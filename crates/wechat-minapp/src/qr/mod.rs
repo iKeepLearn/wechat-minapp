@@ -7,10 +7,12 @@
 //!
 //!
 //!
+pub mod create_qr_code;
 pub mod minapp_code;
 pub mod unlimited_minapp_code;
 
 use crate::WechatMinapp;
+pub use create_qr_code::{CreateQrCodeArgs, CreateQrCodeArgsBuilder};
 pub use minapp_code::{MinappEnvVersion, QrCode, QrCodeArgs, Rgb};
 pub use unlimited_minapp_code::UnlimitedQrCodeArgs;
 

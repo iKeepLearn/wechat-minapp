@@ -60,7 +60,7 @@
 //!
 //! ```no_run
 //! use wechat_minapp::WechatMinapp;
-//! use wechat_minapp::qr::{UnlimitedQrCodeArgs,Qr, MinappEnvVersion};
+//! use wechat_minapp::qr::{UnlimitedQrCodeArgs, Qr, MinappEnvVersion, Rgb};
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -104,6 +104,7 @@
 //!
 //!     let args = UnlimitedQrCodeArgs::builder()
 //!     .page("pages/index/index")
+//!     .scene("a=1")
 //!     .build()
 //!     .unwrap();
 //!     // 生成小程序码
@@ -176,6 +177,7 @@ pub struct UnlimitedQrCodeArgs {
 ///
 /// let args = UnlimitedQrCodeArgs::builder()
 ///     .page("pages/index/index")
+///     .scene("a=1")
 ///     .width(300)
 ///     .line_color(Rgb::new(255, 0, 0))
 ///     .with_is_hyaline()

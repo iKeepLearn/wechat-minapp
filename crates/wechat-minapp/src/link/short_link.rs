@@ -68,7 +68,15 @@ use wechat_core::{Error, Result};
 /// ```
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct ShortLink {
+    #[serde(default)]
     link: String,
+}
+
+impl ShortLink {
+    /// 获取生成的小程序 Short Link
+    pub fn link(&self) -> &str {
+        &self.link
+    }
 }
 
 /// 短链接生成参数

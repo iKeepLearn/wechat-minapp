@@ -66,7 +66,7 @@
 //!
 //! ```no_run
 //! use wechat_minapp::WechatMinapp;
-//! use wechat_minapp::qr::{QrCodeArgs,Qr, MinappEnvVersion};
+//! use wechat_minapp::qr::{QrCodeArgs, Qr, MinappEnvVersion, Rgb};
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -217,7 +217,6 @@ pub struct QrCodeArgs {
 /// let args = QrCodeArgs::builder()
 ///     .path("pages/index/index")
 ///     .width(300)
-///     .with_auto_color()
 ///     .line_color(Rgb::new(255, 0, 0))
 ///     .with_is_hyaline()
 ///     .env_version(MinappEnvVersion::Release)
@@ -314,11 +313,11 @@ impl Default for QrCodeArgBuilder {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum MinappEnvVersion {
-    /// 开发版，用于开发环境
+    /// 正式版
     Release,
-    /// 体验版，用于测试环境
+    /// 体验版
     Trial,
-    /// 正式版，用于生产环境
+    /// 开发版
     Develop,
 }
 

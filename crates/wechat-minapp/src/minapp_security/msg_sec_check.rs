@@ -112,8 +112,8 @@ pub enum Scene {
 /// use wechat_minapp::minapp_security::{Args, Scene};
 ///
 /// let args = Args::new("待检测的文本内容", Scene::Comment, "user_openid");
-/// assert_eq!(args.content_length(), 18);
-/// assert!(args.is_profile_scene());
+/// assert_eq!(args.content_length(), 8);
+/// assert!(!args.is_profile_scene());
 /// ```
 #[derive(Debug, Serialize, Clone)]
 pub struct Args {

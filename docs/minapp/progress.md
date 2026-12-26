@@ -1,6 +1,6 @@
 # wechat-minapp API 实现进度
 
-> 文档总数：**430** ｜ 已实现：**15** ｜ 进度：**3.5%**
+> 文档总数：**429** ｜ 已实现：**33** ｜ 进度：**7.7%**
 
 ## 目录
 
@@ -61,22 +61,22 @@
 | 文档 | 实现 | 模块/方法 |
 |------|------|-----------|
 | 小程序登录凭证校验 | ✅ | `user::User::login()` |
-| 检验登录态 | ✅ | `user::User::check_session()` |
-| 重置登录态 | ✅ | `user::User::reset_session()` |
+| 检验登录态 | ✅ | `user::User::check_session_key()` |
+| 重置登录态 | ✅ | `user::User::reset_session_key()` |
 
 ---
 
 ## 用户信息
 
-**进度：2/5** ⚠️
+**进度：5/5** ✅
 
 | 文档 | 实现 | 模块/方法 |
 |------|------|-----------|
 | 获取手机号 | ✅ | `user::User::get_contact()` |
-| 检查加密信息 | ✅ | `user::Contact::decrypt()` |
-| 支付后获取 Unionid | ❌ | |
-| 获取插件用户 openpid | ❌ | |
-| 获取用户 encryptKey | ❌ | |
+| 检查加密信息 | ✅ | `user::User::check_encrypted_data()` |
+| 支付后获取 Unionid | ✅ | `user::User::get_paid_unionid()` |
+| 获取插件用户 openpid | ✅ | `user::User::get_plugin_open_pid()` |
+| 获取用户 encryptKey | ✅ | `user::User::get_user_encrypt_key()` |
 
 ---
 
@@ -94,41 +94,42 @@
 
 ## 小程序码与小程序链接
 
-**进度：2/7** ⚠️
+**进度：7/7** ✅
 
 | 文档 | 实现 | 模块/方法 |
 |------|------|-----------|
 | 获取小程序码 | ✅ | `qr::Qr::qr_code()` |
 | 获取不限制的小程序码 | ✅ | `qr::Qr::unlimited_qr_code()` |
-| 获取小程序二维码 | ❌ | |
+| 获取小程序二维码 | ✅ | `qr::Qr::create_qr_code()` |
 | 获取 ShortLink | ✅ | `link::Link::short_link()` |
-| 查询 scheme 码 | ❌ | |
-| 获取加密 scheme 码 | ❌ | |
-| 获取 NFC 的小程序 scheme | ❌ | |
+| 查询 scheme 码 | ✅ | `link::Link::query_scheme()` |
+| 获取加密 scheme 码 | ✅ | `link::Link::generate_scheme()` |
+| 获取 NFC 的小程序 scheme | ✅ | `link::Link::generate_nfc_scheme()` |
 
-> 实际：3/7
+> 另实现了 `apis.md` 中的获取加密 URLLink / 查询加密 URLLink：
+> `link::Link::generate_url_link()`、`link::Link::query_url_link()`。
 
 ---
 
 ## 消息相关
 
-**进度：1/13** ⚠️
+**进度：13/13** ✅
 
 | 文档 | 实现 | 模块/方法 |
 |------|------|-----------|
 | 发送订阅消息 | ✅ | `template_message::TemplateMessage::send_message()` |
-| 获取类目 | ❌ | |
-| 获取类目下的公共模板 | ❌ | |
-| 获取模板中的关键词 | ❌ | |
-| 选用模板 | ❌ | |
-| 获取已有模板列表 | ❌ | |
-| 删除模板 | ❌ | |
-| 创建 activity_id | ❌ | |
-| 修改动态消息 | ❌ | |
-| 激活与更新服务卡片 | ❌ | |
-| 更新服务卡片扩展信息 | ❌ | |
-| 查询服务卡片状态 | ❌ | |
-| 修改小程序聊天工具的动态卡片消息 | ❌ | |
+| 获取类目 | ✅ | `template_message::TemplateMessage::get_category()` |
+| 获取类目下的公共模板 | ✅ | `template_message::TemplateMessage::get_pub_template_titles()` |
+| 获取模板中的关键词 | ✅ | `template_message::TemplateMessage::get_pub_template_keywords()` |
+| 选用模板 | ✅ | `template_message::TemplateMessage::add_template()` |
+| 获取已有模板列表 | ✅ | `template_message::TemplateMessage::get_templates()` |
+| 删除模板 | ✅ | `template_message::TemplateMessage::delete_template()` |
+| 创建 activity_id | ✅ | `template_message::TemplateMessage::create_activity_id()` |
+| 修改动态消息 | ✅ | `template_message::TemplateMessage::set_updatable_msg()` |
+| 激活与更新服务卡片 | ✅ | `template_message::TemplateMessage::set_user_notify()` |
+| 更新服务卡片扩展信息 | ✅ | `template_message::TemplateMessage::set_user_notify_ext()` |
+| 查询服务卡片状态 | ✅ | `template_message::TemplateMessage::get_user_notify()` |
+| 修改小程序聊天工具的动态卡片消息 | ✅ | `template_message::TemplateMessage::set_chat_tool_msg()` |
 
 ---
 
@@ -345,9 +346,9 @@
 | 接口调用凭证 | 2 | 2 | 100% |
 | 小程序登录 | 3 | 3 | 100% |
 | 小程序安全 | 3 | 3 | 100% |
-| 用户信息 | 5 | 2 | 40% |
-| 小程序码与小程序链接 | 7 | 3 | 43% |
-| 消息相关 | 13 | 1 | 8% |
+| 用户信息 | 5 | 5 | 100% |
+| 小程序码与小程序链接 | 7 | 7 | 100% |
+| 消息相关 | 13 | 13 | 100% |
 | 数据分析 | 11 | 0 | 0% |
 | 图像处理与文字识别 | 9 | 0 | 0% |
 | 微信物流服务 | 38 | 0 | 0% |
@@ -378,4 +379,4 @@
 | 附近小程序 | 4 | 0 | 0% |
 | 用工关系 | 2 | 0 | 0% |
 | 生物认证 | 1 | 0 | 0% |
-| **总计** | **430** | **15** | **3.5%** |
+| **总计** | **429** | **33** | **7.7%** |
